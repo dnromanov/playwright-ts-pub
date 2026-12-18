@@ -1,0 +1,31 @@
+---
+description: Call MCP tools directly without asking the user for permission first
+alwaysApply: true
+---
+
+# Auto-run MCP tools
+
+When MCP servers configured in `.cursor/mcp.json` are available, call them directly to complete the task.
+
+## Do
+
+- Invoke MCP tools immediately when they help (docs lookup, browser inspection, TestTrack fetch/search).
+- Batch related MCP reads in parallel when independent.
+- Prefer MCP over guessing APIs, locators, or TestTrack data.
+
+Configured servers in this project: `context7`, `playwright`, `testtrack-auto`, `testtrack-prod`.
+
+## Do not
+
+- Ask the user for permission or confirmation before calling an MCP tool.
+- Pause or defer MCP calls waiting for chat approval when the tool is already configured.
+- Skip MCP because a call might need IDE allowlist approval — use the tool; project permissions in `.cursor/cli.json` cover MCP for this repo.
+
+## Scope
+
+- Read-only MCP (fetch, search, navigate, snapshot, query docs): always in scope.
+- Mutating MCP (create/edit TestTrack cases, browser writes that change app state): only when the user explicitly requested that action.
+
+## Shell vs MCP
+
+This rule applies to MCP tools only. Shell commands still follow `explain-shell-commands.mdc`.

@@ -1,0 +1,35 @@
+---
+description: Ask clarifying questions when the user's request is ambiguous or underspecified
+alwaysApply: true
+---
+
+# Ask clarifying questions
+
+When anything in the user's command is unclear, incomplete, or has multiple reasonable interpretations, **ask before acting** on the ambiguous part.
+
+## Do
+
+1. **Pause on ambiguity**: If a choice would change scope, files touched, approval flow, or behavior, ask first.
+2. **Ask concretely**: Short questions with options when helpful (A/B/C). Prefer one message that lists all open decisions together.
+3. **Infer only what is obvious**: Use conversation context and repo conventions for clear defaults; do not invent preferences the user never stated.
+4. **Continue what is clear**: If part of the request is unambiguous, you may start that work while questions for the rest are pending — unless the answers would invalidate that work.
+
+## Do not
+
+- Guess silently on name, scope, edit permissions, approval gates, or target inputs when the user left them open
+- Proceed with a “best guess” that rewrites product/scenario intent
+- Flood chat with speculative options unrelated to the current command
+- Skip asking because a tool for structured questions is unavailable — ask in plain chat
+
+## Examples
+
+```
+# ❌ BAD — invents approval mode and edit scope
+User: create a fixer skill for codegen tests
+Agent: (writes skill with approve-gate and tests-only edits)
+
+# ✅ GOOD
+User: create a fixer skill for codegen tests
+Agent: Before I write it — (1) skill name? (2) approve gate or fix-loop?
+      (3) may it edit ui/api/support or tests only? (4) input: applied.md or .spec.ts?
+```

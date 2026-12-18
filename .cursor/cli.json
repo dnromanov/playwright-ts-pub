@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "allow": [
+      "Mcp(context7:*)",
+      "Mcp(playwright:*)",
+      "Mcp(testtrack-auto:*)",
+      "Mcp(testtrack-stage:*)"
+    ],
+    "deny": []
+  }
+}

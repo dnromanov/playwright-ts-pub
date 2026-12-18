@@ -1,0 +1,44 @@
+---
+description: Plans must list every added/changed/removed symbol with its implementation
+alwaysApply: true
+---
+
+# Plan symbol inventory
+
+When creating or updating a plan that changes code, include a **complete inventory** of every symbol that will be **added**, **changed**, or **removed**, each with its **implementation** (or removal note)—not just names or prose.
+
+## Covered symbols
+
+Types, interfaces, enums, classes, functions, methods, constructors, getters/setters, constants, Playwright fixtures/tests, exports, and similar declarations.
+
+## Required per symbol
+
+For each symbol, state:
+
+1. **Action**: `Add` / `Change` / `Remove`
+2. **Location**: target file path
+3. **Signature / name**
+4. **Implementation**: full intended body in a code block (Add/Change), or what is deleted and why (Remove)
+5. For **Change**: show the new implementation; add a brief old→new note only when needed for clarity
+
+## Do not
+
+- Describe APIs only in prose (“add a helper that resolves locators”)
+- List symbol names without bodies
+- Leave “TBD” or “implement later” for symbols in scope of the plan
+
+## Good vs bad
+
+```
+# ❌ BAD
+Add getControl on BaseModule that returns a control by pattern.
+
+# ✅ GOOD
+Change — ui/modules/BaseModule.ts — getControl
+
+getControl(pattern: ControlPattern, nameOrSpec: string | LocatorSpec): BaseControl {
+  throw new Error(`Unknown control pattern "${pattern}"`);
+}
+```
+
+Group inventory by file or by feature section; every in-scope symbol must appear with a code block (or removal note) before the plan is considered complete.

@@ -1,0 +1,2653 @@
+{
+  "schemaVersion": "1.0.0",
+  "naming": {
+    "moduleName": "Title Case with spaces (gold TestTrack text)",
+    "controlName": "Human-readable Title Case with spaces, without the pattern word (Header Tab, User Name, Search). The pattern appears once, in the phrase: 'Header Tab' link.",
+    "fieldName": "camelCase identifier plus pattern suffix (headerTabLink, userNameLabel, searchTextfield). Used later as repository field names, never in scenarios.",
+    "patterns": ["link", "button", "label", "icon", "textfield", "dropdown", "checkbox", "tree"]
+  },
+  "pages": [
+    {
+      "name": "Login",
+      "aliases": ["Log In", "Login page", "auth login", "TestTrack login"],
+      "notes": "App login at /auth/login. Reached after confirming logout on 'Sign Out' page (not immediately after 'Log Out' on 'User menu'). Locators from ui/pages/LoginPage.ts (SSO entry) and projects-home.yml. Do not re-snapshot.",
+      "modules": ["Login form"]
+    },
+    {
+      "name": "Sign Out",
+      "aliases": ["Log Out Confirmation", "Log out confirmation", "Identity Server Log out", "Are you sure you want to sign out"],
+      "notes": "Identity Server page opened immediately after 'Log Out' on 'User menu' (/connect/logout). Confirms logout before redirect to 'Login'. Distinct from 'Identity Server Login'.",
+      "modules": ["Sign Out form"]
+    },
+    {
+      "name": "Identity Server Login",
+      "aliases": ["SSO Login", "Identity Server", "SSO Identity Server Login"],
+      "notes": "Opened after 'Log in with SSO' on 'Login form'. Credential page used by LoginPage.logIn (Email, Password, Log in). Do not re-snapshot.",
+      "modules": ["Identity Server login form"]
+    },
+    {
+      "name": "Projects",
+      "aliases": ["Home", "Home page", "Projects list", "main Projects list"],
+      "modules": [
+        "Page header",
+        "User menu",
+        "Projects header",
+        "Projects table",
+        "Search container",
+        "Notification toast",
+        "Add Project",
+        "Edit Project",
+        "Archive Project",
+        "Unarchive Project",
+        "Confirmation"
+      ]
+    },
+    {
+      "name": "Users List",
+      "aliases": ["Users list", "Users List page", "Users", "User page"],
+      "modules": [
+        "Page header",
+        "User menu",
+        "Administration header",
+        "Tabs list",
+        "User filter",
+        "Users table",
+        "Paginator",
+        "Search container",
+        "Notification toast",
+        "Add User",
+        "Edit User",
+        "Activate User",
+        "Deactivate User"
+      ]
+    },
+    {
+      "name": "Test Case Templates",
+      "aliases": ["Test case templates", "Templates List", "Templates list"],
+      "modules": [
+        "Page header",
+        "User menu",
+        "Administration header",
+        "Tabs list",
+        "Templates table",
+        "Notification toast"
+      ]
+    },
+    {
+      "name": "Project Details",
+      "aliases": ["Project details", "Project Overview", "Overview"],
+      "notes": "Project-context page (Overview tab). Same project header chrome as 'Releases & Results', 'Test storage', 'Reports', and 'Settings'. Not reachable from Administration pages without first opening a project.",
+      "modules": [
+        "Page header",
+        "User menu",
+        "Notification toast",
+        "Project overview",
+        "Project menu",
+        "Edit Project",
+        "Archive Project",
+        "Unarchive Project"
+      ]
+    },
+    {
+      "name": "Releases & Results",
+      "aliases": ["Releases and Results", "Releases component", "Releases page"],
+      "notes": "Project-context page. Open via 'Header Tab' link with 'Releases & Results' on 'Page header' from any project-context page ('Project Details', 'Releases & Results', 'Test storage', 'Reports', 'Settings'). Not available from 'Projects', 'Users List', or 'Test Case Templates'. Mapped from live /projects/{id}/releases.",
+      "modules": ["Page header", "User menu", "Notification toast", "Releases header", "Releases table", "Add Release"]
+    },
+    {
+      "name": "Test storage",
+      "aliases": ["Test Storage", "Test Scopes component", "Test scopes page"],
+      "notes": "Project-context page. List: /projects/{id}/test-scopes — 'Test scopes table'. Scope detail: /projects/{id}/test-scopes/{scopeId} — 'Test cases tree', 'Case body', 'Folders tree'. Open scope list by URL for project; open scope detail by URL: Open the 'Test storage' page for '{scopeName}' entity with '{projectName}' parent entity by URL. Or click 'Test scope name' cell on 'Test scopes table'.",
+      "modules": [
+        "Page header",
+        "User menu",
+        "Notification toast",
+        "Test storage header",
+        "Test scopes table",
+        "Test storage scope header",
+        "Test cases panel",
+        "Test cases tree",
+        "Test cases table",
+        "Case body",
+        "Folders panel",
+        "Folders tree"
+      ]
+    },
+    {
+      "name": "Reports",
+      "aliases": ["Reports page", "Project reports"],
+      "notes": "Project-context page. Open via 'Header Tab' link with 'Reports' on 'Page header' from any project-context page. Not available from 'Projects', 'Users List', or 'Test Case Templates'. Placeholder modules until full map.",
+      "modules": ["Page header", "User menu", "Notification toast"]
+    },
+    {
+      "name": "Settings",
+      "aliases": ["Project Settings", "Project settings", "Settings page"],
+      "notes": "Project-context page. Open via 'Header Tab' link with 'Settings' on 'Page header' from any project-context page. Not available from 'Projects', 'Users List', or 'Test Case Templates'. Mapped from live /projects/{id}/settings. Two p-accordion-panel modules: 'Settings general' and 'Settings AI'. Each has a clickable header label (not a button) plus Expand/Collapse; descendant section cards are 'Settings module' (phrase pattern **tile**) under the expanded panel.",
+      "modules": [
+        "Page header",
+        "User menu",
+        "Notification toast",
+        "Settings header",
+        "Settings general",
+        "Settings module",
+        "Settings AI"
+      ]
+    },
+    {
+      "name": "User Details",
+      "aliases": ["User details", "User Details page"],
+      "modules": [
+        "Page header",
+        "User menu",
+        "User Details header",
+        "User details",
+        "User projects table",
+        "Search container",
+        "Notification toast",
+        "Change Role",
+        "Assign Project To User",
+        "Edit User",
+        "Activate User",
+        "Deactivate User",
+        "Unassign User",
+        "Confirmation"
+      ]
+    },
+    {
+      "name": "User Analytics",
+      "aliases": ["User analytics", "User analitics", "Analytics"],
+      "modules": [
+        "Page header",
+        "User menu",
+        "Notification toast",
+        "User Analytics header",
+        "User Analytics tabs",
+        "Profile table",
+        "Activities"
+      ]
+    },
+    {
+      "name": "Template Change Log",
+      "aliases": ["Template Change log", "Change Log", "Change log"],
+      "modules": [
+        "Page header",
+        "User menu",
+        "Notification toast",
+        "Change Log header",
+        "Change Log table"
+      ]
+    },
+    {
+      "name": "Edit Template",
+      "aliases": ["Edit template"],
+      "modules": [
+        "Page header",
+        "User menu",
+        "Notification toast",
+        "Edit Template header",
+        "Template body",
+        "Hidden Fields",
+        "Add Field",
+        "Edit Field",
+        "Confirmation"
+      ]
+    },
+    {
+      "name": "Copy Template",
+      "aliases": ["Copy template"],
+      "modules": [
+        "Page header",
+        "User menu",
+        "Notification toast",
+        "Copy Template header",
+        "Template body",
+        "Hidden Fields",
+        "Add Field",
+        "Edit Field",
+        "Confirmation"
+      ]
+    },
+    {
+      "name": "Add Template",
+      "aliases": ["Add template"],
+      "modules": [
+        "Page header",
+        "User menu",
+        "Notification toast",
+        "Add Template header",
+        "Template body",
+        "Hidden Fields",
+        "Add Field",
+        "Edit Field",
+        "Confirmation"
+      ]
+    }
+  ],
+  "modules": [
+    {
+      "name": "Login form",
+      "aliases": ["Log In form", "auth login form"],
+      "notes": "App /auth/login form. Source: projects-home.yml + LoginPage SSO button locator.",
+      "controls": [
+        {
+          "name": "Page Title",
+          "field": "pageTitleLabel",
+          "pattern": "label",
+          "aliases": ["Log In"]
+        },
+        {
+          "name": "Username",
+          "field": "usernameTextfield",
+          "pattern": "textfield"
+        },
+        {
+          "name": "Password",
+          "field": "passwordTextfield",
+          "pattern": "textfield"
+        },
+        {
+          "name": "Login",
+          "field": "loginButton",
+          "pattern": "button"
+        },
+        {
+          "name": "Log in with SSO",
+          "field": "logInWithSsoButton",
+          "pattern": "button",
+          "aliases": ["logo Log in with SSO"],
+          "notes": "Opens 'Identity Server Login' page."
+        },
+        {
+          "name": "Forgot Password",
+          "field": "forgotPasswordButton",
+          "pattern": "button",
+          "aliases": ["Forgot your password?"]
+        }
+      ]
+    },
+    {
+      "name": "Sign Out form",
+      "aliases": ["Sign out confirmation", "Log out confirmation form"],
+      "notes": "Identity Server logout confirmation after 'Log Out' on 'User menu'.",
+      "controls": [
+        {
+          "name": "Message",
+          "field": "messageLabel",
+          "pattern": "label",
+          "aliases": ["Are you sure you want to sign out?"]
+        },
+        {
+          "name": "Logout",
+          "field": "logoutButton",
+          "pattern": "button",
+          "notes": "Confirms sign-out and redirects to 'Login' page."
+        },
+        {
+          "name": "End All Active Sessions",
+          "field": "endAllActiveSessionsButton",
+          "pattern": "button",
+          "aliases": ["End all active sessions"]
+        }
+      ]
+    },
+    {
+      "name": "Identity Server login form",
+      "aliases": ["SSO login form", "Identity Server form"],
+      "notes": "Locators from ui/pages/LoginPage.ts after SSO click.",
+      "controls": [
+        {
+          "name": "Email",
+          "field": "emailTextfield",
+          "pattern": "textfield"
+        },
+        {
+          "name": "Password",
+          "field": "passwordTextfield",
+          "pattern": "textfield"
+        },
+        {
+          "name": "Log in",
+          "field": "logInButton",
+          "pattern": "button"
+        }
+      ]
+    },
+    {
+      "name": "Page header",
+      "aliases": ["PageHeader", "navigation menu", "header", "Project nav", "Project tabs", "project header tabs"],
+      "notes": "Two chrome modes. Global top bar on 'Projects', 'Users List', and 'Test Case Templates': 'Header Tab' links 'Projects' and 'Administration' only. Project-context bar on 'Project Details', 'Releases & Results', 'Test storage', 'Reports', and 'Settings': 'Home' button, 'Project Name' label, and 'Header Tab' links 'Overview', 'Releases & Results', 'Test storage', 'Reports', 'Settings'. Project-context tabs are cross-clickable on any project-context page; they are absent on 'Projects' and Administration pages.",
+      "controls": [
+        {
+          "name": "Header Tab",
+          "field": "headerTabLink",
+          "pattern": "link",
+          "param": "name",
+          "paramExamples": ["Projects", "Administration", "Overview", "Releases & Results", "Test storage", "Reports", "Settings"],
+          "aliases": ["Project Tab"],
+          "notes": "'Projects' and 'Administration' on global pages; 'Overview', 'Releases & Results', 'Test storage', 'Reports', 'Settings' on project-context pages only."
+        },
+        {
+          "name": "Home",
+          "field": "homeButton",
+          "pattern": "button",
+          "notes": "Project-context header control only. Opens the 'Projects' page."
+        },
+        {
+          "name": "Project Name",
+          "field": "projectNameLabel",
+          "pattern": "label",
+          "notes": "Project-context header control only."
+        },
+        {
+          "name": "User Name",
+          "field": "userNameLabel",
+          "pattern": "label",
+          "param": "name",
+          "paramExamples": ["Admin Test"]
+        },
+        {
+          "name": "Guide",
+          "field": "guideIcon",
+          "pattern": "icon",
+          "aliases": ["Help"]
+        }
+      ]
+    },
+    {
+      "name": "User menu",
+      "aliases": ["user popover", "user-link menu"],
+      "openedBy": { "module": "Page header", "control": "User Name" },
+      "controls": [
+        {
+          "name": "User Name",
+          "field": "userNameLabel",
+          "pattern": "label"
+        },
+        {
+          "name": "Email",
+          "field": "emailLabel",
+          "pattern": "label"
+        },
+        {
+          "name": "MCP Authorization Token",
+          "field": "mcpAuthorizationTokenTextfield",
+          "pattern": "textfield"
+        },
+        {
+          "name": "Show Or Hide Token",
+          "field": "showOrHideTokenButton",
+          "pattern": "button"
+        },
+        {
+          "name": "Copy Token",
+          "field": "copyTokenButton",
+          "pattern": "button"
+        },
+        {
+          "name": "Revoke",
+          "field": "revokeButton",
+          "pattern": "button"
+        },
+        {
+          "name": "Log Out",
+          "field": "logOutButton",
+          "pattern": "button",
+          "notes": "Opens 'Sign Out' page (logout confirmation). Not 'Login' and not 'Identity Server Login'."
+        }
+      ]
+    },
+    {
+      "name": "Notification toast",
+      "aliases": ["toast", "notification", "toast notification", "global toast", "global notification", "Notification"],
+      "notes": "Global toast/notification module. Message text varies by user action and is clarified during autotest creation.",
+      "controls": [
+        {
+          "name": "Success notification message",
+          "field": "successNotificationMessageLabel",
+          "pattern": "label",
+          "notes": "Success toast message. Exact text is action-specific and may be finalized during autotest creation."
+        }
+      ]
+    },
+    {
+      "name": "Projects header",
+      "aliases": ["content header", "projects__header"],
+      "controls": [
+        {
+          "name": "Page Title",
+          "field": "pageTitleLabel",
+          "pattern": "label",
+          "aliases": ["Projects"]
+        },
+        {
+          "name": "Add Project",
+          "field": "addProjectButton",
+          "pattern": "button"
+        }
+      ]
+    },
+    {
+      "name": "Projects table",
+      "aliases": ["Active table", "Archived table", "projects list"],
+      "param": "name",
+      "paramExamples": ["Active", "Archived"],
+      "notes": "'Active' is expanded by default ('Collapse' visible). 'Archived' is collapsed by default ('Expand' visible). Expand and Collapse replace each other: after Expand, Collapse is shown; after Collapse, Expand is shown.",
+      "columnsByName": {
+        "Active": ["Project name", "Date of creation"],
+        "Archived": ["Project name", "Date of creation", "Archived date"]
+      },
+      "controls": [
+        {
+          "name": "Table Title",
+          "field": "tableTitleLabel",
+          "pattern": "label",
+          "aliases": ["Active", "Archived"]
+        },
+        {
+          "name": "Expand",
+          "field": "expandButton",
+          "pattern": "button",
+          "notes": "Visible when the section is collapsed. Use on 'Archived' before row checks/actions (collapsed by default)."
+        },
+        {
+          "name": "Collapse",
+          "field": "collapseButton",
+          "pattern": "button",
+          "notes": "Visible when the section is expanded. Use on 'Active' when the scenario must collapse it (expanded by default)."
+        },
+        {
+          "name": "Search",
+          "field": "searchIcon",
+          "pattern": "icon",
+          "on": "column header",
+          "columnExamples": ["Project name"]
+        },
+        {
+          "name": "Sort",
+          "field": "sortIcon",
+          "pattern": "icon",
+          "on": "column header",
+          "columnExamples": ["Date of creation", "Archived date"]
+        },
+        {
+          "name": "View",
+          "field": "viewButton",
+          "pattern": "button"
+        },
+        {
+          "name": "Edit",
+          "field": "editButton",
+          "pattern": "button"
+        },
+        {
+          "name": "Archive",
+          "field": "archiveButton",
+          "pattern": "button",
+          "appliesToNames": ["Active"]
+        },
+        {
+          "name": "Unarchive",
+          "field": "unarchiveButton",
+          "pattern": "button",
+          "appliesToNames": ["Archived"]
+        }
+      ]
+    },
+    {
+      "name": "Search container",
+      "aliases": ["search bar", "search popup"],
+      "openedBy": [
+        { "module": "Projects table", "control": "Search" },
+        { "module": "Users table", "control": "Search" },
+        { "module": "User projects table", "control": "Search" }
+      ],
+      "controls": [
+        {
+          "name": "Search",
+          "field": "searchTextfield",
+          "pattern": "textfield",
+          "aliases": ["Search..."]
+        },
+        {
+          "name": "Clear",
+          "field": "clearButton",
+          "pattern": "button"
+        },
+        {
+          "name": "Search",
+          "field": "searchButton",
+          "pattern": "button"
+        }
+      ]
+    },
+    {
+      "name": "Administration header",
+      "aliases": ["administration__header"],
+      "controls": [
+        {
+          "name": "Page Title",
+          "field": "pageTitleLabel",
+          "pattern": "label",
+          "aliases": ["Administration"]
+        }
+      ]
+    },
+    {
+      "name": "Tabs list",
+      "aliases": ["Administration tabs", "Administration submenu tabs"],
+      "notes": "Root locator: [role=\"tablist\"] only. Do not use p-tablist, [role=\"tablist\"] (matches two nodes under Administration).",
+      "controls": [
+        {
+          "name": "Users",
+          "field": "usersLabel",
+          "pattern": "label"
+        },
+        {
+          "name": "Test Case Templates",
+          "field": "testCaseTemplatesLabel",
+          "pattern": "label",
+          "aliases": ["Test case templates"]
+        }
+      ]
+    },
+    {
+      "name": "User filter",
+      "aliases": ["User filter panel", "status tabs", "users__filter"],
+      "notes": "Invited users who have not accepted the invitation yet are listed only after clicking 'User Filter' with 'Invited' name. They are not shown on Active.",
+      "controls": [
+        {
+          "name": "User Filter",
+          "field": "userFilterButton",
+          "pattern": "button",
+          "param": "name",
+          "paramExamples": ["Active", "Inactive", "Invited"]
+        },
+        {
+          "name": "Clear Filter",
+          "field": "clearFilterButton",
+          "pattern": "button",
+          "aliases": ["Clear filter"],
+          "notes": "Status-row control on User filter. Distinct from 'Clear' button on Search container."
+        }
+      ]
+    },
+    {
+      "name": "Users table",
+      "aliases": ["Users List grid", "user list"],
+      "columns": ["User name", "Email", "TestTrack role", "Projects"],
+      "notes": "Root locator: .users__table p-table only. Do not append , p-table (Playwright comma breaks >> chaining).",
+      "controls": [
+        {
+          "name": "Add User",
+          "field": "addUserButton",
+          "pattern": "button"
+        },
+        {
+          "name": "Search",
+          "field": "searchIcon",
+          "pattern": "icon",
+          "on": "column header",
+          "columnExamples": ["User name", "Email"]
+        },
+        {
+          "name": "Sort",
+          "field": "sortIcon",
+          "pattern": "icon",
+          "on": "column header",
+          "columnExamples": ["TestTrack role"]
+        },
+        {
+          "name": "View",
+          "field": "viewButton",
+          "pattern": "button"
+        },
+        {
+          "name": "Analytics",
+          "field": "analyticsButton",
+          "pattern": "button",
+          "aliases": ["Analitics"]
+        },
+        {
+          "name": "Edit",
+          "field": "editButton",
+          "pattern": "button"
+        },
+        {
+          "name": "Deactivate",
+          "field": "deactivateButton",
+          "pattern": "button",
+          "appliesToNames": ["Active"]
+        },
+        {
+          "name": "Activate",
+          "field": "activateButton",
+          "pattern": "button",
+          "appliesToNames": ["Inactive"]
+        }
+      ]
+    },
+    {
+      "name": "Paginator",
+      "aliases": ["pagination", "pager"],
+      "notes": "Users List table paginator at /admin/users. Default 'Rows Per Page' is 20. Page button aria-label is the page number.",
+      "controls": [
+        {
+          "name": "First Page",
+          "field": "firstPageButton",
+          "pattern": "button"
+        },
+        {
+          "name": "Previous Page",
+          "field": "previousPageButton",
+          "pattern": "button",
+          "aliases": ["Previous"]
+        },
+        {
+          "name": "Page",
+          "field": "pageButton",
+          "pattern": "button",
+          "param": "name",
+          "paramExamples": ["1", "2"]
+        },
+        {
+          "name": "Next Page",
+          "field": "nextPageButton",
+          "pattern": "button",
+          "aliases": ["Next"]
+        },
+        {
+          "name": "Last Page",
+          "field": "lastPageButton",
+          "pattern": "button"
+        },
+        {
+          "name": "Rows Per Page",
+          "field": "rowsPerPageDropdown",
+          "pattern": "dropdown",
+          "aliases": ["Rows per page"],
+          "param": "name",
+          "paramExamples": ["10", "20", "50"],
+          "notes": "Default value 20 on Users List."
+        }
+      ]
+    },
+    {
+      "name": "Templates table",
+      "aliases": ["Test Case Templates grid", "templates grid"],
+      "columns": ["Template name", "Date of creation", "Projects in use", "Actions"],
+      "notes": "'Actions' is a real grid column with no header text; it holds row action buttons (Analytics, Edit, Copy). Column-presence checks may name 'Actions' without asserting those buttons. Row action buttons are only checkable when the table has data rows.",
+      "controls": [
+        {
+          "name": "Add Template",
+          "field": "addTemplateButton",
+          "pattern": "button"
+        },
+        {
+          "name": "Sort",
+          "field": "sortIcon",
+          "pattern": "icon",
+          "on": "column header",
+          "columnExamples": ["Date of creation"]
+        },
+        {
+          "name": "Analytics",
+          "field": "analyticsButton",
+          "pattern": "button",
+          "aliases": ["Analitics"]
+        },
+        {
+          "name": "Edit",
+          "field": "editButton",
+          "pattern": "button"
+        },
+        {
+          "name": "Copy",
+          "field": "copyButton",
+          "pattern": "button"
+        }
+      ]
+    },
+    {
+      "name": "Project overview",
+      "aliases": ["Project details content", "overview card"],
+      "controls": [
+        {
+          "name": "Back",
+          "field": "backButton",
+          "pattern": "button",
+          "notes": "Arrow-left in the overview toolbar. Distinct from the 'Home' button on the 'Page header'."
+        },
+        {
+          "name": "Project Name",
+          "field": "projectNameLabel",
+          "pattern": "label"
+        },
+        {
+          "name": "More",
+          "field": "moreButton",
+          "pattern": "button",
+          "aliases": ["Actions"]
+        },
+        {
+          "name": "Description",
+          "field": "descriptionLabel",
+          "pattern": "label"
+        },
+        {
+          "name": "Date of Creation",
+          "field": "dateOfCreationLabel",
+          "pattern": "label",
+          "aliases": ["Date of creation"]
+        },
+        {
+          "name": "Official Site",
+          "field": "officialSiteLink",
+          "pattern": "link",
+          "aliases": ["Official site"]
+        },
+        {
+          "name": "Bug Tracker",
+          "field": "bugTrackerLink",
+          "pattern": "link",
+          "aliases": ["Bug tracker"]
+        },
+        {
+          "name": "Leads",
+          "field": "leadsLabel",
+          "pattern": "label",
+          "aliases": ["Leads:"],
+          "notes": "Team section on 'Project overview'. Lists user names assigned with project 'Lead' user role."
+        },
+        {
+          "name": "QAs",
+          "field": "qasLabel",
+          "pattern": "label",
+          "aliases": ["QAs:"],
+          "notes": "Team section on 'Project overview'. Lists user names assigned with project 'QA' user role."
+        },
+        {
+          "name": "Viewers",
+          "field": "viewersLabel",
+          "pattern": "label",
+          "aliases": ["Viewers:"],
+          "notes": "Team section on 'Project overview'. Lists user names assigned with project 'Viewer' user role."
+        },
+        {
+          "name": "Active Releases",
+          "field": "activeReleasesLabel",
+          "pattern": "label"
+        },
+        {
+          "name": "Completed Releases",
+          "field": "completedReleasesLabel",
+          "pattern": "label"
+        },
+        {
+          "name": "Test Cases In Active Releases",
+          "field": "testCasesInActiveReleasesLabel",
+          "pattern": "label",
+          "aliases": ["Test cases in active releases"]
+        },
+        {
+          "name": "Test Runs In Active Releases",
+          "field": "testRunsInActiveReleasesLabel",
+          "pattern": "label",
+          "aliases": ["Test runs in active releases"]
+        }
+      ]
+    },
+    {
+      "name": "Releases header",
+      "aliases": ["releases toolbar", "releases__header"],
+      "controls": [
+        {
+          "name": "Back",
+          "field": "backButton",
+          "pattern": "button"
+        },
+        {
+          "name": "Project Name",
+          "field": "projectNameLabel",
+          "pattern": "label"
+        },
+        {
+          "name": "Add Release",
+          "field": "addReleaseButton",
+          "pattern": "button",
+          "aliases": ["Add release"]
+        }
+      ]
+    },
+    {
+      "name": "Releases table",
+      "aliases": ["Releases grid", "releases list"],
+      "param": "name",
+      "paramExamples": ["Active"],
+      "columns": ["Release name", "Start date", "Complete date", "Related test scope", "Test runs"],
+      "controls": [
+        {
+          "name": "Table Title",
+          "field": "tableTitleLabel",
+          "pattern": "label",
+          "aliases": ["Active"]
+        }
+      ]
+    },
+    {
+      "name": "Test storage header",
+      "aliases": ["test storage toolbar", "test-scopes__header"],
+      "controls": [
+        {
+          "name": "Back",
+          "field": "backButton",
+          "pattern": "button"
+        },
+        {
+          "name": "Project Name",
+          "field": "projectNameLabel",
+          "pattern": "label"
+        },
+        {
+          "name": "Add Test Scope",
+          "field": "addTestScopeButton",
+          "pattern": "button",
+          "aliases": ["Add test scope"]
+        }
+      ]
+    },
+    {
+      "name": "Test scopes table",
+      "aliases": ["Test scopes grid", "test scopes list"],
+      "param": "name",
+      "paramExamples": ["Active"],
+      "columns": ["Test scope name", "Date of creation", "Release"],
+      "notes": "'Release' column lists one or more release names in a single cell when a test scope is linked to multiple releases. Prefer contains '{releaseName}' value for partial match unless the full cell string (separators, order, spacing) is verified from project UI data. Click 'Test scope name' cell to open scope detail.",
+      "controls": [
+        {
+          "name": "Table Title",
+          "field": "tableTitleLabel",
+          "pattern": "label",
+          "aliases": ["Active"]
+        },
+        {
+          "name": "Test scope name",
+          "field": "testScopeNameCell",
+          "pattern": "label",
+          "notes": "Cell in 'Test scope name' column. Click opens scope detail on 'Test storage' page."
+        },
+        {
+          "name": "Edit",
+          "field": "editButton",
+          "pattern": "button"
+        },
+        {
+          "name": "Copy",
+          "field": "copyButton",
+          "pattern": "button"
+        },
+        {
+          "name": "Delete",
+          "field": "deleteButton",
+          "pattern": "button"
+        }
+      ]
+    },
+    {
+      "name": "Test storage scope header",
+      "aliases": ["test scope toolbar", "scope detail header"],
+      "notes": "Toolbar on test scope detail view (/projects/{id}/test-scopes/{scopeId}).",
+      "controls": [
+        {
+          "name": "Back",
+          "field": "backButton",
+          "pattern": "button"
+        },
+        {
+          "name": "Test Scope Name",
+          "field": "testScopeNameLabel",
+          "pattern": "label"
+        },
+        {
+          "name": "Test cases",
+          "field": "testCasesCheckbox",
+          "pattern": "checkbox",
+          "notes": "Show/hide Test cases panel."
+        },
+        {
+          "name": "Folders",
+          "field": "foldersCheckbox",
+          "pattern": "checkbox",
+          "notes": "Show/hide Folders panel."
+        },
+        {
+          "name": "Storage settings",
+          "field": "storageSettingsButton",
+          "pattern": "button"
+        },
+        {
+          "name": "Import cases",
+          "field": "importCasesButton",
+          "pattern": "button"
+        },
+        {
+          "name": "Export cases",
+          "field": "exportCasesButton",
+          "pattern": "button"
+        }
+      ]
+    },
+    {
+      "name": "Test cases panel",
+      "aliases": ["Test cases pane", "left panel"],
+      "notes": "Left panel on test scope detail. Contains filters, 'Test cases tree', and bulk-action toolbar.",
+      "controls": [
+        {
+          "name": "Filters",
+          "field": "filtersButton",
+          "pattern": "button"
+        },
+        {
+          "name": "Clear filters",
+          "field": "clearFiltersButton",
+          "pattern": "button"
+        }
+      ]
+    },
+    {
+      "name": "Test cases tree",
+      "aliases": ["Test cases folder tree", "cases tree"],
+      "notes": "Folder tree in Test cases panel. Each expanded folder treeitem embeds a 'Test cases table' and an inline add row. Folder row labels mirror 'Folders tree' visible text: numeric folder prefix + folder name + subtree case count in parentheses (e.g. '1.1.1 View all users (15)') when project 'Folder Prefix' 'Use Auto Prefix' is enabled (default). Count = direct cases in the folder plus all cases in descendant folders. Supports drag-and-drop reorder of folders and test cases. Per-treeitem Expand and Collapse replace each other (Expand when collapsed, Collapse when expanded).",
+      "controls": [
+        {
+          "name": "Add Case",
+          "field": "addCaseButton",
+          "pattern": "button",
+          "aliases": ["Case"],
+          "notes": "On selected folder row in tree (visible after folder is selected on 'Folders tree'). Opens inline 'Test case name' textfield — not a dialog."
+        },
+        {
+          "name": "Test case name",
+          "field": "testCaseNameTextfield",
+          "pattern": "textfield",
+          "aliases": ["Enter test case name"],
+          "notes": "Inline editor under folder row after 'Add Case'. Placeholder 'Enter test case name'. Submit with Enter; cancel via 'Cancel' icon on the same row."
+        },
+        {
+          "name": "Cancel",
+          "field": "cancelAddCaseIcon",
+          "pattern": "icon",
+          "notes": "Dismisses inline add row without saving."
+        },
+        {
+          "name": "Expand",
+          "field": "expandButton",
+          "pattern": "button",
+          "notes": "Per-treeitem. Replaced by Collapse after expand."
+        },
+        {
+          "name": "Collapse",
+          "field": "collapseButton",
+          "pattern": "button",
+          "notes": "Per-treeitem. Replaced by Expand after collapse."
+        }
+      ]
+    },
+    {
+      "name": "Test cases table",
+      "aliases": ["Cases table", "test case list"],
+      "notes": "Embedded under a folder treeitem on 'Test cases tree'. Columns: selection checkbox, 'Test case name', row actions (Drag Handle, Edit, Copy, Delete). Test case names reflect saved prefix rule (e.g. 'T1_Case title' for rule 'T##Index##_'). Rows support drag-and-drop reorder within the folder. Prefer column asserts: 'Test cases table' has '{value}' value in 'Test case name' column; for order use row-with-index form.",
+      "columns": ["Test case name"],
+      "controls": [
+        {
+          "name": "Drag Handle",
+          "field": "dragHandleIcon",
+          "pattern": "icon",
+          "notes": "Drag row to reorder test cases within folder."
+        },
+        {
+          "name": "Edit",
+          "field": "editButton",
+          "pattern": "button"
+        },
+        {
+          "name": "Copy",
+          "field": "copyButton",
+          "pattern": "button"
+        },
+        {
+          "name": "Delete",
+          "field": "deleteButton",
+          "pattern": "button"
+        }
+      ]
+    },
+    {
+      "name": "Case body",
+      "aliases": ["Case editor", "test case body"],
+      "notes": "Center panel on test scope detail. Shows selected test case fields or 'Please select a test case' when none selected.",
+      "controls": [
+        {
+          "name": "Placeholder",
+          "field": "placeholderLabel",
+          "pattern": "label",
+          "aliases": ["Please select a test case"]
+        }
+      ]
+    },
+    {
+      "name": "Folders panel",
+      "aliases": ["Folders pane", "right panel"],
+      "notes": "Right panel on test scope detail with 'Folders tree' and 'Add Folder' button.",
+      "controls": [
+        {
+          "name": "Add Folder",
+          "field": "addFolderButton",
+          "pattern": "button"
+        }
+      ]
+    },
+    {
+      "name": "Folders tree",
+      "aliases": ["Folder hierarchy tree"],
+      "notes": "Folder hierarchy in Folders panel. Visible treeitem labels: '{folderPrefix} {folderName} ({subtreeCaseCount})' when project 'Folder Prefix' 'Use Auto Prefix' is enabled (checked by default on new projects). Subtree count = cases in the folder plus all cases in descendant folders (not direct-only). Illustration: API seed root 'T10SAMPPR_Root Folder' with one direct case and child 'T10SAMPPR_Child Folder' with two cases → root '1 T10SAMPPR_Root Folder (3)', child '1.1 T10SAMPPR_Child Folder (2)'. Count suffix updates when cases are added or deleted anywhere in the subtree. Supports drag-and-drop to move folders and change order. Click folder to select and load cases in 'Test cases tree'. Expand parent treeitems before clicking nested child folders. Per-treeitem Expand and Collapse replace each other.",
+      "controls": [
+        {
+          "name": "Expand",
+          "field": "expandButton",
+          "pattern": "button",
+          "notes": "Per-treeitem on collapsed folder. Replaced by Collapse after expand."
+        },
+        {
+          "name": "Collapse",
+          "field": "collapseButton",
+          "pattern": "button",
+          "notes": "Per-treeitem on expanded folder. Replaced by Expand after collapse."
+        }
+      ]
+    },
+    {
+      "name": "Settings header",
+      "aliases": ["settings toolbar", "settings__header"],
+      "controls": [
+        {
+          "name": "Back",
+          "field": "backButton",
+          "pattern": "button"
+        },
+        {
+          "name": "Project Name",
+          "field": "projectNameLabel",
+          "pattern": "label"
+        },
+        {
+          "name": "Save",
+          "field": "saveButton",
+          "pattern": "button"
+        }
+      ]
+    },
+    {
+      "name": "Settings general",
+      "aliases": ["General settings", "General accordion", "General panel"],
+      "notes": "p-accordion-panel on 'Settings' page. Shared chrome: clickable 'General' header label (not a button) and Expand/Collapse on the left. Expanded by default. Descendant sections are 'Settings module' tiles with names 'Test Case Templates', 'Bug Tracker Configuration', 'Folder Prefix', 'Test Case Prefix'.",
+      "controls": [
+        {
+          "name": "General",
+          "field": "generalLabel",
+          "pattern": "label",
+          "notes": "Clickable accordion header label (not a button). Accessibility tree may expose it as a button; phrases must still use label. Expand/Collapse sit to its left."
+        },
+        {
+          "name": "Expand",
+          "field": "expandButton",
+          "pattern": "button",
+          "notes": "Visible when the General accordion panel is collapsed."
+        },
+        {
+          "name": "Collapse",
+          "field": "collapseButton",
+          "pattern": "button",
+          "notes": "Visible when the General accordion panel is expanded."
+        }
+      ]
+    },
+    {
+      "name": "Settings module",
+      "aliases": [
+        "Settings",
+        "Test Case Templates",
+        "Test case templates",
+        "Templates settings section",
+        "Bug Tracker Configuration",
+        "Bug tracker configuration",
+        "Folder Prefix",
+        "Folder prefix",
+        "Folder Prefixes Management",
+        "Folder prefixes",
+        "Test Case Prefix",
+        "Test case prefix",
+        "Test Case Prefixes Management",
+        "AI Prompt Prefixes",
+        "AI prompt prefixes",
+        "Connected AI Models",
+        "Connected AI models",
+        "AI Project Context Prompt",
+        "AI project context prompt"
+      ],
+      "phrasePattern": "tile",
+      "param": "name",
+      "paramExamples": [
+        "Test Case Templates",
+        "Bug Tracker Configuration",
+        "Folder Prefix",
+        "Test Case Prefix",
+        "AI Prompt Prefixes",
+        "Connected AI Models",
+        "AI Project Context Prompt"
+      ],
+      "notes": "Parameterized Settings page section card. In phrases use the project-wide pattern word **tile** (peer of page / dialog / table / module / textfield — not a map module named Tile): always 'Settings module' tile with '{name}' name on the 'Settings general' or 'Settings AI' parent module — never bare 'Bug Tracker Configuration' module / 'Folder Prefix' module / 'Settings' module. Distinct from the 'Settings' page and from the Administration 'Test Case Templates' page. General-parent names: Test Case Templates, Bug Tracker Configuration, Folder Prefix, Test Case Prefix. AI-parent names: AI Prompt Prefixes, Connected AI Models, AI Project Context Prompt. Folder Prefix: 'Use Auto Prefix' checked by default; preview tree Documents → Work → Expenses, Resume; Home → Invoices (prefixed when on). Test Case Prefix: own 'Use Auto Prefix' (default checked); default 'Rule Editor' 'T##Index##_'; Preview Sample 'T1_Test case name' when enabled. Bug Tracker Configuration: when 'Use Integration With Bug Tracker' unchecked, URL / Jira Email Address / Jira Cloud API Token are disabled; when checked they are required and 'Save' on 'Settings header' stays disabled until all three are filled. Real Jira URL, email, and token use [FROM_SYSTEM: …]. Project overview 'Bug Tracker' link is the project bug tracker link (set on create or edited on Settings — not on 'Edit Project' dialog).",
+      "controls": [
+        {
+          "name": "Section Title",
+          "field": "sectionTitleLabel",
+          "pattern": "label",
+          "notes": "Section header label equals the 'Settings module' tile name param."
+        },
+        {
+          "name": "Available Templates",
+          "field": "availableTemplatesDropdown",
+          "pattern": "dropdown",
+          "aliases": ["Available templates"],
+          "notes": "On 'Test Case Templates' only. Multi-select with checkbox options. Prefer Expand/Collapse the dropdown (not Click) to open/close. After Expand, assert options with '{value}' value is displayed/not displayed on the dropdown. Assert selection with '{value}' is marked as selected/not selected on the dropdown. Deselect '{value}' value in the dropdown toggles a selected option off (when allowed). Live UI: an assigned template with hasTestCasesInProject=true is p-disabled while selected — Deselect does nothing; no toast/validation message. Persist assignment/default with 'Save' on 'Settings header' (PUT /api/v1/project/templates)."
+        },
+        {
+          "name": "Default Template",
+          "field": "defaultTemplateDropdown",
+          "pattern": "dropdown",
+          "aliases": ["Default template"],
+          "notes": "On 'Test Case Templates' only. Single-select among currently assigned templates. Prefer Expand/Collapse over Click. Options update when Available Templates selection changes (before Save). New projects default to 'base case'."
+        },
+        {
+          "name": "Use Integration With Bug Tracker",
+          "field": "useIntegrationWithBugTrackerCheckbox",
+          "pattern": "checkbox",
+          "aliases": ["Use integration with bug tracker"],
+          "notes": "On 'Bug Tracker Configuration' only."
+        },
+        {
+          "name": "URL",
+          "field": "urlTextfield",
+          "pattern": "textfield",
+          "notes": "On 'Bug Tracker Configuration' only. Disabled when integration checkbox is unchecked. Real value: [FROM_SYSTEM: bug tracker URL]."
+        },
+        {
+          "name": "Jira Email Address",
+          "field": "jiraEmailAddressTextfield",
+          "pattern": "textfield",
+          "aliases": ["Jira email address"],
+          "notes": "On 'Bug Tracker Configuration' only. Disabled when integration checkbox is unchecked. Real value: [FROM_SYSTEM: Jira email address]."
+        },
+        {
+          "name": "Jira Cloud API Token",
+          "field": "jiraCloudApiTokenTextfield",
+          "pattern": "textfield",
+          "aliases": ["Jira Cloud API token"],
+          "notes": "On 'Bug Tracker Configuration' only. Disabled when integration checkbox is unchecked. Real value: [FROM_SYSTEM: Jira Cloud API token]. After invalid Save, assert is marked as required (highlight) plus control-scoped 'Validation Message'."
+        },
+        {
+          "name": "Validation Message",
+          "field": "validationMessageLabel",
+          "pattern": "label",
+          "param": "forControl",
+          "paramExamples": ["URL", "Jira Email Address", "Jira Cloud API Token"],
+          "notes": "On 'Bug Tracker Configuration'. Always related to a specific control. Phrase: 'Validation Message' label for '{controlName}' textfield on the 'Settings module' tile with 'Bug Tracker Configuration' name on the 'Settings general' parent module has '{message}' value."
+        },
+        {
+          "name": "Use Auto Prefix",
+          "field": "useAutoPrefixCheckbox",
+          "pattern": "checkbox",
+          "aliases": ["Use auto prefix"],
+          "notes": "On 'Folder Prefix' (formControlName useFolderPrefix) and 'Test Case Prefix' (distinct control). Checked by default on both."
+        },
+        {
+          "name": "Preview",
+          "field": "previewLabel",
+          "pattern": "label",
+          "notes": "On 'Folder Prefix' and 'Test Case Prefix'."
+        },
+        {
+          "name": "Folder Prefix Preview",
+          "field": "folderPrefixPreviewTree",
+          "pattern": "tree",
+          "aliases": ["Prefix preview tree"],
+          "notes": "On 'Folder Prefix' only. Sample folder tree. Expand Documents, Work, and Home before asserting all nodes. Follow **Name equals value** for treeitem asserts."
+        },
+        {
+          "name": "Expand",
+          "field": "expandButton",
+          "pattern": "button",
+          "notes": "On 'Folder Prefix' only. Per-treeitem expand on 'Folder Prefix Preview'."
+        },
+        {
+          "name": "Rule Editor",
+          "field": "ruleEditorTextfield",
+          "pattern": "textfield",
+          "aliases": ["Rule editor"],
+          "notes": "On 'Test Case Prefix' only. Default 'T##Index##_'."
+        },
+        {
+          "name": "Insertion Hint",
+          "field": "insertionHintLabel",
+          "pattern": "label",
+          "aliases": ["The following insertion is available ##Index##"],
+          "notes": "On 'Test Case Prefix' only."
+        },
+        {
+          "name": "Preview Sample",
+          "field": "previewSampleLabel",
+          "pattern": "label",
+          "notes": "On 'Test Case Prefix' only. Sample prefixed test case name (e.g. 'T1_Test case name')."
+        },
+        {
+          "name": "Use Prefix",
+          "field": "usePrefixCheckbox",
+          "pattern": "checkbox",
+          "aliases": ["Use prefix"],
+          "notes": "On 'AI Prompt Prefixes' only."
+        },
+        {
+          "name": "Test Cases Generation AI Prompt Prefix",
+          "field": "testCasesGenerationAiPromptPrefixTextfield",
+          "pattern": "textfield",
+          "aliases": ["Test cases generation AI prompt prefix"],
+          "notes": "On 'AI Prompt Prefixes' only. Disabled when 'Use Prefix' is unchecked."
+        },
+        {
+          "name": "Bulk Edit AI Prompt Prefix",
+          "field": "bulkEditAiPromptPrefixTextfield",
+          "pattern": "textfield",
+          "aliases": ["Bulk edit AI prompt prefix"],
+          "notes": "On 'AI Prompt Prefixes' only. Disabled when 'Use Prefix' is unchecked."
+        },
+        {
+          "name": "AI Model",
+          "field": "aiModelDropdown",
+          "pattern": "dropdown",
+          "aliases": ["AI model"],
+          "notes": "On 'Connected AI Models' only."
+        },
+        {
+          "name": "Project Context Prompt",
+          "field": "projectContextPromptTextfield",
+          "pattern": "textfield",
+          "aliases": ["Project context prompt"],
+          "notes": "On 'AI Project Context Prompt' only."
+        }
+      ]
+    },
+    {
+      "name": "Settings AI",
+      "aliases": ["AI settings", "AI accordion", "AI panel"],
+      "notes": "p-accordion-panel on 'Settings' page. Shared chrome: clickable 'AI' header label (not a button) and Expand/Collapse on the left. Expanded by default. Descendant sections are 'Settings module' tiles with names 'AI Prompt Prefixes', 'Connected AI Models', 'AI Project Context Prompt'.",
+      "controls": [
+        {
+          "name": "AI",
+          "field": "aiLabel",
+          "pattern": "label",
+          "notes": "Clickable accordion header label (not a button). Accessibility tree may expose it as a button; phrases must still use label. Expand/Collapse sit to its left."
+        },
+        {
+          "name": "Expand",
+          "field": "expandButton",
+          "pattern": "button",
+          "notes": "Visible when the AI accordion panel is collapsed."
+        },
+        {
+          "name": "Collapse",
+          "field": "collapseButton",
+          "pattern": "button",
+          "notes": "Visible when the AI accordion panel is expanded."
+        }
+      ]
+    },
+    {
+      "name": "Project menu",
+      "aliases": ["project actions", "overview kebab"],
+      "openedBy": { "module": "Project overview", "control": "More" },
+      "controls": [
+        {
+          "name": "Edit Project",
+          "field": "editProjectButton",
+          "pattern": "button",
+          "aliases": ["Edit project"]
+        },
+        {
+          "name": "Archive Project",
+          "field": "archiveProjectButton",
+          "pattern": "button",
+          "aliases": ["Archive project"],
+          "notes": "Shown when the open project is active."
+        },
+        {
+          "name": "Unarchive Project",
+          "field": "unarchiveProjectButton",
+          "pattern": "button",
+          "aliases": ["Unarchive project"],
+          "notes": "Shown when the open project is archived. Opens 'Unarchive Project' dialog."
+        }
+      ]
+    },
+    {
+      "name": "User Details header",
+      "aliases": ["user details toolbar"],
+      "controls": [
+        {
+          "name": "Back",
+          "field": "backButton",
+          "pattern": "button"
+        },
+        {
+          "name": "User Name",
+          "field": "userNameLabel",
+          "pattern": "label"
+        },
+        {
+          "name": "Activate",
+          "field": "activateButton",
+          "pattern": "button"
+        },
+        {
+          "name": "Deactivate",
+          "field": "deactivateButton",
+          "pattern": "button"
+        },
+        {
+          "name": "Send Invite Again",
+          "field": "sendInviteAgainButton",
+          "pattern": "button",
+          "aliases": ["Send invite again"]
+        },
+        {
+          "name": "Edit",
+          "field": "editButton",
+          "pattern": "button"
+        }
+      ]
+    },
+    {
+      "name": "User details",
+      "aliases": ["Details"],
+      "controls": [
+        {
+          "name": "Section Title",
+          "field": "sectionTitleLabel",
+          "pattern": "label",
+          "aliases": ["Details"]
+        },
+        {
+          "name": "Status",
+          "field": "statusLabel",
+          "pattern": "label"
+        },
+        {
+          "name": "Email",
+          "field": "emailLabel",
+          "pattern": "label"
+        },
+        {
+          "name": "TestTrack Role",
+          "field": "testTrackRoleLabel",
+          "pattern": "label"
+        }
+      ]
+    },
+    {
+      "name": "User projects table",
+      "aliases": ["Projects table on User Details"],
+      "columns": ["Project name", "User role"],
+      "controls": [
+        {
+          "name": "Table Title",
+          "field": "tableTitleLabel",
+          "pattern": "label",
+          "aliases": ["Projects"]
+        },
+        {
+          "name": "Unassign From All Projects",
+          "field": "unassignFromAllProjectsButton",
+          "pattern": "button",
+          "aliases": ["Unassign from all projects"]
+        },
+        {
+          "name": "Assign Project",
+          "field": "assignProjectButton",
+          "pattern": "button",
+          "aliases": ["Assign project"]
+        },
+        {
+          "name": "Search",
+          "field": "searchIcon",
+          "pattern": "icon",
+          "on": "column header",
+          "columnExamples": ["Project name"]
+        },
+        {
+          "name": "Sort",
+          "field": "sortIcon",
+          "pattern": "icon",
+          "on": "column header",
+          "columnExamples": ["User role"]
+        },
+        {
+          "name": "Change Role",
+          "field": "changeRoleButton",
+          "pattern": "button",
+          "notes": "Row action. Inner icon alt is edit; gold dialog title is Change Role."
+        },
+        {
+          "name": "Unassign",
+          "field": "unassignButton",
+          "pattern": "button",
+          "notes": "Row action. Distinct from 'Unassign From All Projects'."
+        }
+      ]
+    },
+    {
+      "name": "User Analytics header",
+      "aliases": ["user analytics toolbar"],
+      "controls": [
+        {
+          "name": "Back",
+          "field": "backButton",
+          "pattern": "button"
+        },
+        {
+          "name": "Page Title",
+          "field": "pageTitleLabel",
+          "pattern": "label",
+          "aliases": ["User Analytics"]
+        },
+        {
+          "name": "User Name",
+          "field": "userNameLabel",
+          "pattern": "label"
+        }
+      ]
+    },
+    {
+      "name": "User Analytics tabs",
+      "aliases": ["Analytics tabs"],
+      "controls": [
+        {
+          "name": "Profile",
+          "field": "profileLabel",
+          "pattern": "label"
+        },
+        {
+          "name": "Activities",
+          "field": "activitiesLabel",
+          "pattern": "label"
+        }
+      ]
+    },
+    {
+      "name": "Profile table",
+      "aliases": ["Profile logs"],
+      "columns": ["Date and time", "Author", "Description", "Field", "Old value", "New value"],
+      "controls": [
+        {
+          "name": "Sort",
+          "field": "sortIcon",
+          "pattern": "icon",
+          "on": "column header",
+          "columnExamples": ["Date and time"]
+        },
+        {
+          "name": "Empty State",
+          "field": "emptyStateLabel",
+          "pattern": "label",
+          "aliases": ["There are no logs to show."]
+        }
+      ]
+    },
+    {
+      "name": "Activities",
+      "aliases": ["Activities tab", "Activities logs"],
+      "columns": ["Date and time", "Project", "Object type", "Object name", "Description"],
+      "controls": [
+        {
+          "name": "Project",
+          "field": "projectDropdown",
+          "pattern": "dropdown"
+        },
+        {
+          "name": "Hint",
+          "field": "hintLabel",
+          "pattern": "label",
+          "aliases": ["By default, TestTrack shows the project where the latest changes have been made. Select another project to explore more."]
+        },
+        {
+          "name": "Sort",
+          "field": "sortIcon",
+          "pattern": "icon",
+          "on": "column header",
+          "columnExamples": ["Date and time"]
+        },
+        {
+          "name": "Empty State",
+          "field": "emptyStateLabel",
+          "pattern": "label",
+          "aliases": ["There are no logs to show."]
+        }
+      ]
+    },
+    {
+      "name": "Change Log header",
+      "aliases": ["change log toolbar"],
+      "controls": [
+        {
+          "name": "Back",
+          "field": "backButton",
+          "pattern": "button"
+        },
+        {
+          "name": "Page Title",
+          "field": "pageTitleLabel",
+          "pattern": "label",
+          "aliases": ["Change Log"]
+        }
+      ]
+    },
+    {
+      "name": "Change Log table",
+      "aliases": ["Template change log grid"],
+      "columns": ["Date and time", "Author", "Description", "Field", "Old properties", "New properties"],
+      "controls": [
+        {
+          "name": "Sort",
+          "field": "sortIcon",
+          "pattern": "icon",
+          "on": "column header",
+          "columnExamples": ["Date and time"]
+        }
+      ]
+    },
+    {
+      "name": "Edit Template header",
+      "aliases": ["edit template toolbar"],
+      "controls": [
+        {
+          "name": "Page Title",
+          "field": "pageTitleLabel",
+          "pattern": "label",
+          "aliases": ["Edit template"]
+        },
+        {
+          "name": "Cancel",
+          "field": "cancelButton",
+          "pattern": "button"
+        },
+        {
+          "name": "Save",
+          "field": "saveButton",
+          "pattern": "button"
+        }
+      ]
+    },
+    {
+      "name": "Copy Template header",
+      "aliases": ["copy template toolbar"],
+      "controls": [
+        {
+          "name": "Page Title",
+          "field": "pageTitleLabel",
+          "pattern": "label",
+          "aliases": ["Copy template"]
+        },
+        {
+          "name": "Cancel",
+          "field": "cancelButton",
+          "pattern": "button"
+        },
+        {
+          "name": "Add",
+          "field": "addButton",
+          "pattern": "button"
+        }
+      ]
+    },
+    {
+      "name": "Add Template header",
+      "aliases": ["add template toolbar"],
+      "controls": [
+        {
+          "name": "Page Title",
+          "field": "pageTitleLabel",
+          "pattern": "label",
+          "aliases": ["Add template"]
+        },
+        {
+          "name": "Cancel",
+          "field": "cancelButton",
+          "pattern": "button"
+        },
+        {
+          "name": "Add",
+          "field": "addButton",
+          "pattern": "button"
+        }
+      ]
+    },
+    {
+      "name": "Template body",
+      "aliases": ["template editor"],
+      "controls": [
+        {
+          "name": "Section Title",
+          "field": "sectionTitleLabel",
+          "pattern": "label",
+          "aliases": ["Template body"]
+        },
+        {
+          "name": "Hint",
+          "field": "hintLabel",
+          "pattern": "label",
+          "aliases": ["Horizontal lines are separator that divide template into sections"]
+        },
+        {
+          "name": "Template Name",
+          "field": "templateNameTextfield",
+          "pattern": "textfield",
+          "aliases": ["Template name"]
+        },
+        {
+          "name": "Template Source",
+          "field": "templateSourceDropdown",
+          "pattern": "dropdown",
+          "aliases": ["Template source"],
+          "param": "name",
+          "paramExamples": ["base case"],
+          "notes": "Add Template page control."
+        },
+        {
+          "name": "Test Case Name",
+          "field": "testCaseNameTextfield",
+          "pattern": "textfield",
+          "aliases": ["Test case name"]
+        },
+        {
+          "name": "Drag",
+          "field": "dragIcon",
+          "pattern": "icon",
+          "on": "template field",
+          "paramExamples": ["Type", "Priority", "Status", "References", "Summary", "Preconditions", "Step"]
+        },
+        {
+          "name": "Edit",
+          "field": "editButton",
+          "pattern": "button",
+          "on": "template field",
+          "paramExamples": ["Template", "Type", "Priority", "Status", "References", "Summary", "Preconditions", "Step"]
+        },
+        {
+          "name": "View",
+          "field": "viewButton",
+          "pattern": "button",
+          "aliases": ["Hide"],
+          "on": "template field",
+          "paramExamples": ["Template", "Type", "Priority", "Status", "References", "Summary", "Preconditions", "Step"],
+          "notes": "Eye on a visible field. Moves the field to 'Hidden Fields'."
+        },
+        {
+          "name": "Insert",
+          "field": "insertButton",
+          "pattern": "button",
+          "notes": "Plus control on a separator line. Inserts between sections."
+        },
+        {
+          "name": "Delete",
+          "field": "deleteButton",
+          "pattern": "button",
+          "notes": "Trash on a separator (horizontal line)."
+        },
+        {
+          "name": "Template",
+          "field": "templateDropdown",
+          "pattern": "dropdown"
+        },
+        {
+          "name": "Type",
+          "field": "typeDropdown",
+          "pattern": "dropdown"
+        },
+        {
+          "name": "Priority",
+          "field": "priorityDropdown",
+          "pattern": "dropdown"
+        },
+        {
+          "name": "Status",
+          "field": "statusDropdown",
+          "pattern": "dropdown"
+        },
+        {
+          "name": "References",
+          "field": "referencesTextfield",
+          "pattern": "textfield"
+        },
+        {
+          "name": "Summary",
+          "field": "summaryTextfield",
+          "pattern": "textfield"
+        },
+        {
+          "name": "Preconditions",
+          "field": "preconditionsTextfield",
+          "pattern": "textfield"
+        },
+        {
+          "name": "Description",
+          "field": "descriptionTextfield",
+          "pattern": "textfield",
+          "on": "Step"
+        },
+        {
+          "name": "Expected Results",
+          "field": "expectedResultsTextfield",
+          "pattern": "textfield",
+          "aliases": ["Expected results"],
+          "on": "Step"
+        },
+        {
+          "name": "Add Field",
+          "field": "addFieldButton",
+          "pattern": "button",
+          "aliases": ["Add field"]
+        },
+        {
+          "name": "Add Separator",
+          "field": "addSeparatorButton",
+          "pattern": "button",
+          "aliases": ["Add separator"]
+        }
+      ]
+    },
+    {
+      "name": "Hidden Fields",
+      "aliases": ["Hidden fields"],
+      "controls": [
+        {
+          "name": "Section Title",
+          "field": "sectionTitleLabel",
+          "pattern": "label",
+          "aliases": ["Hidden fields"]
+        },
+        {
+          "name": "Empty State",
+          "field": "emptyStateLabel",
+          "pattern": "label",
+          "aliases": ["No hidden fields"]
+        },
+        {
+          "name": "Show",
+          "field": "showButton",
+          "pattern": "button",
+          "aliases": ["Unhide"],
+          "on": "template field",
+          "notes": "Eye-off on a hidden field. Restores the field to 'Template body'."
+        },
+        {
+          "name": "Drag",
+          "field": "dragIcon",
+          "pattern": "icon",
+          "on": "template field"
+        }
+      ]
+    },
+    {
+      "name": "Change Role",
+      "aliases": ["Change role dialog"],
+      "openedBy": { "module": "User projects table", "control": "Change Role" },
+      "controls": [
+        {
+          "name": "Close",
+          "field": "closeButton",
+          "pattern": "button"
+        },
+        {
+          "name": "User Role",
+          "field": "userRoleDropdown",
+          "pattern": "dropdown",
+          "aliases": ["User role"]
+        },
+        {
+          "name": "Cancel",
+          "field": "cancelButton",
+          "pattern": "button"
+        },
+        {
+          "name": "Save",
+          "field": "saveButton",
+          "pattern": "button"
+        }
+      ]
+    },
+    {
+      "name": "Assign Project To User",
+      "aliases": ["Assign project to user", "Assign project dialog"],
+      "openedBy": { "module": "User projects table", "control": "Assign Project" },
+      "controls": [
+        {
+          "name": "Close",
+          "field": "closeButton",
+          "pattern": "button"
+        },
+        {
+          "name": "Project",
+          "field": "projectDropdown",
+          "pattern": "dropdown"
+        },
+        {
+          "name": "User Role",
+          "field": "userRoleDropdown",
+          "pattern": "dropdown",
+          "aliases": ["User role"]
+        },
+        {
+          "name": "Cancel",
+          "field": "cancelButton",
+          "pattern": "button"
+        },
+        {
+          "name": "Assign",
+          "field": "assignButton",
+          "pattern": "button"
+        }
+      ]
+    },
+    {
+      "name": "Edit User",
+      "aliases": ["Edit user", "Edit user dialog"],
+      "openedBy": [
+        { "module": "Users table", "control": "Edit" },
+        { "module": "User Details header", "control": "Edit" }
+      ],
+      "notes": "Internal: Email and Name are readonly; TestTrack Role is not readonly. External: Email, Name, and TestTrack Role are not readonly. Opened from Users table Edit or User Details header Edit.",
+      "controls": [
+        {
+          "name": "Close",
+          "field": "closeButton",
+          "pattern": "button"
+        },
+        {
+          "name": "Email",
+          "field": "emailTextfield",
+          "pattern": "textfield"
+        },
+        {
+          "name": "Name",
+          "field": "nameTextfield",
+          "pattern": "textfield"
+        },
+        {
+          "name": "TestTrack Role",
+          "field": "testTrackRoleDropdown",
+          "pattern": "dropdown",
+          "aliases": ["TestTrack role"],
+          "param": "name",
+          "paramExamples": ["Administrator", "User"],
+          "notes": "Only Administrator and User. If source says Viewer or Manager, use User."
+        },
+        {
+          "name": "Cancel",
+          "field": "cancelButton",
+          "pattern": "button"
+        },
+        {
+          "name": "Save",
+          "field": "saveButton",
+          "pattern": "button"
+        }
+      ]
+    },
+    {
+      "name": "Unassign User",
+      "aliases": ["Unassign user"],
+      "openedBy": { "module": "User projects table", "control": "Unassign" },
+      "controls": [
+        {
+          "name": "Message",
+          "field": "messageLabel",
+          "pattern": "label",
+          "aliases": ["Do you want to unassign this user?"]
+        },
+        {
+          "name": "No",
+          "field": "noButton",
+          "pattern": "button"
+        },
+        {
+          "name": "Yes",
+          "field": "yesButton",
+          "pattern": "button"
+        }
+      ]
+    },
+    {
+      "name": "Add Field",
+      "aliases": ["Add field", "Add field dialog"],
+      "openedBy": { "module": "Template body", "control": "Add Field" },
+      "notes": "Reached from Test Case Templates via Add Template, Edit, or Copy (editor pages), then Add Field on Template body.",
+      "controls": [
+        {
+          "name": "Close",
+          "field": "closeButton",
+          "pattern": "button"
+        },
+        {
+          "name": "Field Type",
+          "field": "fieldTypeDropdown",
+          "pattern": "dropdown",
+          "aliases": ["Field type"],
+          "param": "name",
+          "paramExamples": ["Text", "Long text", "Dropdown", "Checkbox"]
+        },
+        {
+          "name": "Required Field",
+          "field": "requiredFieldCheckbox",
+          "pattern": "checkbox",
+          "aliases": ["Required field"]
+        },
+        {
+          "name": "Field Name",
+          "field": "fieldNameTextfield",
+          "pattern": "textfield",
+          "aliases": ["Field name"]
+        },
+        {
+          "name": "Cancel",
+          "field": "cancelButton",
+          "pattern": "button"
+        },
+        {
+          "name": "Save",
+          "field": "saveButton",
+          "pattern": "button"
+        }
+      ]
+    },
+    {
+      "name": "Edit Field",
+      "aliases": ["Edit field", "Edit field dialog"],
+      "openedBy": { "module": "Template body", "control": "Edit" },
+      "controls": [
+        {
+          "name": "Close",
+          "field": "closeButton",
+          "pattern": "button"
+        },
+        {
+          "name": "Field Type",
+          "field": "fieldTypeDropdown",
+          "pattern": "dropdown",
+          "aliases": ["Field type"],
+          "param": "name",
+          "paramExamples": ["Text", "Long text", "Dropdown", "Checkbox"]
+        },
+        {
+          "name": "Required Field",
+          "field": "requiredFieldCheckbox",
+          "pattern": "checkbox",
+          "aliases": ["Required field"]
+        },
+        {
+          "name": "Field Name",
+          "field": "fieldNameTextfield",
+          "pattern": "textfield",
+          "aliases": ["Field name"]
+        },
+        {
+          "name": "Cancel",
+          "field": "cancelButton",
+          "pattern": "button"
+        },
+        {
+          "name": "Save",
+          "field": "saveButton",
+          "pattern": "button"
+        }
+      ]
+    },
+    {
+      "name": "Confirmation",
+      "aliases": ["Confirmation dialog"],
+      "openedBy": [
+        { "module": "User projects table", "control": "Unassign From All Projects" },
+        { "module": "Edit Template header", "control": "Cancel" },
+        { "module": "Copy Template header", "control": "Cancel" },
+        { "module": "Add Template header", "control": "Cancel" },
+        { "module": "Add Project", "control": "Cancel" },
+        { "module": "Test cases table", "control": "Delete" }
+      ],
+      "notes": "Title is Confirmation. Message varies: unassign from all projects, unsaved template data, delete test case (may mention linked test runs), and similar Yes/No prompts.",
+      "controls": [
+        {
+          "name": "Message",
+          "field": "messageLabel",
+          "pattern": "label"
+        },
+        {
+          "name": "No",
+          "field": "noButton",
+          "pattern": "button"
+        },
+        {
+          "name": "Yes",
+          "field": "yesButton",
+          "pattern": "button"
+        }
+      ]
+    },
+    {
+      "name": "Add Project",
+      "aliases": ["Add project", "Add project dialog"],
+      "openedBy": { "module": "Projects header", "control": "Add Project" },
+      "controls": [
+        {
+          "name": "Project Name",
+          "field": "projectNameTextfield",
+          "pattern": "textfield",
+          "aliases": ["Project name"]
+        },
+        {
+          "name": "Description",
+          "field": "descriptionTextfield",
+          "pattern": "textfield"
+        },
+        {
+          "name": "Official Site",
+          "field": "officialSiteTextfield",
+          "pattern": "textfield",
+          "aliases": ["Official site"]
+        },
+        {
+          "name": "Bug Tracker",
+          "field": "bugTrackerTextfield",
+          "pattern": "textfield",
+          "aliases": ["Bug tracker"]
+        },
+        {
+          "name": "Cancel",
+          "field": "cancelButton",
+          "pattern": "button"
+        },
+        {
+          "name": "Add",
+          "field": "addButton",
+          "pattern": "button"
+        }
+      ]
+    },
+    {
+      "name": "Add Release",
+      "aliases": ["Add release", "Add release dialog"],
+      "openedBy": { "module": "Releases header", "control": "Add Release" },
+      "notes": "Dialog on 'Releases & Results' page. 'Related test scope' mode controls which extra fields appear: 'New empty test scope' → 'New test scope name' textfield; 'Copy from existing' → 'Copy from' dropdown + 'New test scope name' textfield; 'Use existing' → 'Existing test scope' dropdown. Mapped from live /projects/{id}/releases.",
+      "controls": [
+        {
+          "name": "Release name",
+          "field": "releaseNameTextfield",
+          "pattern": "textfield",
+          "aliases": ["Release Name"]
+        },
+        {
+          "name": "Start date",
+          "field": "startDateCombobox",
+          "pattern": "combobox",
+          "aliases": ["Start Date"],
+          "notes": "Optional. Date picker; display format dd-mm-yyyy."
+        },
+        {
+          "name": "Related test scope",
+          "field": "relatedTestScopeDropdown",
+          "pattern": "dropdown",
+          "paramExamples": ["New empty test scope", "Copy from existing", "Use existing"],
+          "notes": "Default value 'New empty test scope'. Source 'Create new empty scope' → 'New empty test scope'."
+        },
+        {
+          "name": "New test scope name",
+          "field": "newTestScopeNameTextfield",
+          "pattern": "textfield",
+          "notes": "Shown when 'Related test scope' is 'New empty test scope' or 'Copy from existing'."
+        },
+        {
+          "name": "Copy from",
+          "field": "copyFromDropdown",
+          "pattern": "dropdown",
+          "notes": "Shown when 'Related test scope' is 'Copy from existing'. Selects the source test scope to copy."
+        },
+        {
+          "name": "Existing test scope",
+          "field": "existingTestScopeDropdown",
+          "pattern": "dropdown",
+          "notes": "Shown when 'Related test scope' is 'Use existing'."
+        },
+        {
+          "name": "Cancel",
+          "field": "cancelButton",
+          "pattern": "button"
+        },
+        {
+          "name": "Add",
+          "field": "addButton",
+          "pattern": "button"
+        }
+      ]
+    },
+    {
+      "name": "Edit Project",
+      "aliases": ["Edit project", "Edit project dialog"],
+      "openedBy": [
+        { "module": "Projects table", "control": "Edit" },
+        { "module": "Project menu", "control": "Edit Project" }
+      ],
+      "notes": "'Bug Tracker' textfield is disabled for now. Admin: 'Project Name', 'Description', 'Official Site' are not readonly. Lead: 'Project Name' is readonly; 'Description' and 'Official Site' are not readonly.",
+      "controls": [
+        {
+          "name": "Project Name",
+          "field": "projectNameTextfield",
+          "pattern": "textfield",
+          "aliases": ["Project name"]
+        },
+        {
+          "name": "Description",
+          "field": "descriptionTextfield",
+          "pattern": "textfield"
+        },
+        {
+          "name": "Official Site",
+          "field": "officialSiteTextfield",
+          "pattern": "textfield",
+          "aliases": ["Official site"]
+        },
+        {
+          "name": "Bug Tracker",
+          "field": "bugTrackerTextfield",
+          "pattern": "textfield",
+          "aliases": ["Bug tracker"],
+          "notes": "Disabled on Edit Project dialog for now. Assert disabled; do not fill."
+        },
+        {
+          "name": "Cancel",
+          "field": "cancelButton",
+          "pattern": "button"
+        },
+        {
+          "name": "Save",
+          "field": "saveButton",
+          "pattern": "button"
+        }
+      ]
+    },
+    {
+      "name": "Archive Project",
+      "aliases": ["Archive project", "Archive project dialog"],
+      "openedBy": [
+        { "module": "Projects table", "control": "Archive" },
+        { "module": "Project menu", "control": "Archive Project" }
+      ],
+      "controls": [
+        {
+          "name": "Message",
+          "field": "messageLabel",
+          "pattern": "label",
+          "aliases": ["Do you want to archive this project?"]
+        },
+        {
+          "name": "Yes",
+          "field": "yesButton",
+          "pattern": "button"
+        },
+        {
+          "name": "No",
+          "field": "noButton",
+          "pattern": "button"
+        }
+      ]
+    },
+    {
+      "name": "Unarchive Project",
+      "aliases": ["Unarchive project", "Unarchive project dialog"],
+      "openedBy": [
+        { "module": "Projects table", "control": "Unarchive" },
+        { "module": "Project menu", "control": "Unarchive Project" }
+      ],
+      "controls": [
+        {
+          "name": "Message",
+          "field": "messageLabel",
+          "pattern": "label",
+          "aliases": ["Do you want to unarchive this project?"]
+        },
+        {
+          "name": "Yes",
+          "field": "yesButton",
+          "pattern": "button"
+        },
+        {
+          "name": "No",
+          "field": "noButton",
+          "pattern": "button"
+        }
+      ]
+    },
+    {
+      "name": "Add User",
+      "aliases": ["Add user", "Add user dialog", "Add users", "Add users dialog", "User Invitation form"],
+      "openedBy": { "module": "Users table", "control": "Add User" },
+      "notes": "Internal invitation: select 'Internal' in 'Type' dropdown. Identity Server is an outer store (import into TestTrack only). Suggestions and SSO prefills use Identity Server values supplied later in autotest — not TestTrack-created users. 'Email', 'Name', and 'TestTrack Role' are all required. 'Name' is disabled and empty only for Internal users (Identity Server prefills); for External, 'Name' is enabled and required. 'Add' button is disabled while a required field is empty.",
+      "controls": [
+        {
+          "name": "Close",
+          "field": "closeButton",
+          "pattern": "button"
+        },
+        {
+          "name": "Type",
+          "field": "typeDropdown",
+          "pattern": "dropdown",
+          "param": "name",
+          "paramExamples": ["Internal", "External"]
+        },
+        {
+          "name": "Add Multiple Users",
+          "field": "addMultipleUsersCheckbox",
+          "pattern": "checkbox",
+          "aliases": ["Add multiple users"]
+        },
+        {
+          "name": "Email",
+          "field": "emailTextfield",
+          "pattern": "textfield",
+          "notes": "Required on Add User / Add Users for Internal and External. Identity Server autocomplete suggests internal emails; those values are supplied later in autotest, not from TestTrack-created users."
+        },
+        {
+          "name": "Name",
+          "field": "nameTextfield",
+          "pattern": "textfield",
+          "notes": "Required. Disabled and empty only for Internal users (Identity Server prefills). Enabled and required for External users."
+        },
+        {
+          "name": "TestTrack Role",
+          "field": "testTrackRoleDropdown",
+          "pattern": "dropdown",
+          "aliases": ["TestTrack role"],
+          "param": "name",
+          "paramExamples": ["Administrator", "User"],
+          "notes": "Required. Only Administrator and User. If source says Viewer or Manager, use User. Identity Server may prefill based on SSO role."
+        },
+        {
+          "name": "Validation Message",
+          "field": "validationMessageLabel",
+          "pattern": "label",
+          "notes": "Shown when a required field is empty or invalid on submit."
+        },
+        {
+          "name": "User tag",
+          "field": "userTagLabel",
+          "pattern": "label",
+          "param": "name",
+          "paramExamples": ["New_User Internal_New_User"],
+          "notes": "Intermediate multiple-users tag. Prefer phrases with index when the exact tag text is unknown before the assertion."
+        },
+        {
+          "name": "Add User Arrow",
+          "field": "addUserArrowButton",
+          "pattern": "button",
+          "aliases": ["arrow button", "right arrow", "Add user arrow"]
+        },
+        {
+          "name": "Remove user",
+          "field": "removeUserButton",
+          "pattern": "button",
+          "param": "name",
+          "paramExamples": ["New_User Internal_New_User"],
+          "aliases": ["x button", "remove button", "tag remove button"],
+          "notes": "Use with the tag text when it is known, or with an index in the phrase when targeting one tag among many."
+        },
+        {
+          "name": "Cancel",
+          "field": "cancelButton",
+          "pattern": "button"
+        },
+        {
+          "name": "Add",
+          "field": "addButton",
+          "pattern": "button",
+          "aliases": ["Add user"]
+        }
+      ]
+    },
+    {
+      "name": "Activate User",
+      "aliases": ["Activate user", "Activate user dialog"],
+      "openedBy": [
+        { "module": "Users table", "control": "Activate" },
+        { "module": "User Details header", "control": "Activate" }
+      ],
+      "notes": "No header title. Gold text is the message. Opens from Inactive Users table row or User Details header.",
+      "controls": [
+        {
+          "name": "Message",
+          "field": "messageLabel",
+          "pattern": "label",
+          "aliases": ["Do you really want to activate this user?"]
+        },
+        {
+          "name": "No",
+          "field": "noButton",
+          "pattern": "button"
+        },
+        {
+          "name": "Yes",
+          "field": "yesButton",
+          "pattern": "button"
+        }
+      ]
+    },
+    {
+      "name": "Deactivate User",
+      "aliases": ["Deactivate user", "Deactivate user dialog"],
+      "openedBy": [
+        { "module": "Users table", "control": "Deactivate" },
+        { "module": "User Details header", "control": "Deactivate" }
+      ],
+      "notes": "No header title. Gold text is the message. Opens from Active Users table row or User Details header.",
+      "controls": [
+        {
+          "name": "Message",
+          "field": "messageLabel",
+          "pattern": "label",
+          "aliases": ["Do you really want to deactivate this user?"]
+        },
+        {
+          "name": "No",
+          "field": "noButton",
+          "pattern": "button"
+        },
+        {
+          "name": "Yes",
+          "field": "yesButton",
+          "pattern": "button"
+        }
+      ]
+    }
+  ],
+  "navigation": [
+    {
+      "from": "Projects",
+      "to": "Sign Out",
+      "via": "Click the 'Log Out' button on the 'User menu'"
+    },
+    {
+      "from": "Sign Out",
+      "to": "Login",
+      "via": "Click the 'Logout' button on the 'Sign Out form'"
+    },
+    {
+      "from": "Login",
+      "to": "Identity Server Login",
+      "via": "Click the 'Log in with SSO' button on the 'Login form'"
+    },
+    {
+      "from": "Identity Server Login",
+      "to": "Projects",
+      "via": "Click the 'Log in' button on the 'Identity Server login form'"
+    },
+    {
+      "from": "Projects",
+      "to": "Users List",
+      "via": "Click the 'Header Tab' link with 'Administration' name on the 'Page header'"
+    },
+    {
+      "from": "Users List",
+      "to": "Test Case Templates",
+      "via": "Click the 'Test Case Templates' label on the 'Tabs list'"
+    },
+    {
+      "from": "Test Case Templates",
+      "to": "Users List",
+      "via": "Click the 'Users' label on the 'Tabs list'"
+    },
+    {
+      "from": "Projects",
+      "to": "Guide",
+      "via": "Click the 'Guide' icon on the 'Page header'"
+    },
+    {
+      "from": "Projects",
+      "to": "Project Details",
+      "via": "Click the 'View' button on the 'Projects table'"
+    },
+    {
+      "from": "Users List",
+      "to": "User Details",
+      "via": "Click the 'View' button on the 'Users table'"
+    },
+    {
+      "from": "Users List",
+      "to": "User Analytics",
+      "via": "Click the 'Analytics' button on the 'Users table'"
+    },
+    {
+      "from": "User Analytics",
+      "to": "User Analytics",
+      "via": "Click the 'Profile' label on the 'User Analytics tabs'"
+    },
+    {
+      "from": "User Analytics",
+      "to": "User Analytics",
+      "via": "Click the 'Activities' label on the 'User Analytics tabs'"
+    },
+    {
+      "from": "Test Case Templates",
+      "to": "Template Change Log",
+      "via": "Click the 'Analytics' button on the 'Templates table'"
+    },
+    {
+      "from": "Test Case Templates",
+      "to": "Edit Template",
+      "via": "Click the 'Edit' button on the 'Templates table'"
+    },
+    {
+      "from": "Test Case Templates",
+      "to": "Copy Template",
+      "via": "Click the 'Copy' button on the 'Templates table'"
+    },
+    {
+      "from": "Test Case Templates",
+      "to": "Add Template",
+      "via": "Click the 'Add Template' button on the 'Templates table'"
+    },
+    {
+      "from": "Project Details",
+      "to": "Projects",
+      "via": "Click the 'Home' button on the 'Page header'"
+    },
+    {
+      "from": "Releases & Results",
+      "to": "Projects",
+      "via": "Click the 'Home' button on the 'Page header'"
+    },
+    {
+      "from": "Test storage",
+      "to": "Projects",
+      "via": "Click the 'Home' button on the 'Page header'"
+    },
+    {
+      "from": "Reports",
+      "to": "Projects",
+      "via": "Click the 'Home' button on the 'Page header'"
+    },
+    {
+      "from": "Settings",
+      "to": "Projects",
+      "via": "Click the 'Home' button on the 'Page header'"
+    },
+    {
+      "from": "Project Details",
+      "to": "Project Details",
+      "via": "Click the 'Header Tab' link with 'Overview' name on the 'Page header'"
+    },
+    {
+      "from": "Releases & Results",
+      "to": "Project Details",
+      "via": "Click the 'Header Tab' link with 'Overview' name on the 'Page header'"
+    },
+    {
+      "from": "Test storage",
+      "to": "Project Details",
+      "via": "Click the 'Header Tab' link with 'Overview' name on the 'Page header'"
+    },
+    {
+      "from": "Reports",
+      "to": "Project Details",
+      "via": "Click the 'Header Tab' link with 'Overview' name on the 'Page header'"
+    },
+    {
+      "from": "Settings",
+      "to": "Project Details",
+      "via": "Click the 'Header Tab' link with 'Overview' name on the 'Page header'"
+    },
+    {
+      "from": "Project Details",
+      "to": "Releases & Results",
+      "via": "Click the 'Header Tab' link with 'Releases & Results' name on the 'Page header'"
+    },
+    {
+      "from": "Releases & Results",
+      "to": "Releases & Results",
+      "via": "Click the 'Header Tab' link with 'Releases & Results' name on the 'Page header'"
+    },
+    {
+      "from": "Test storage",
+      "to": "Releases & Results",
+      "via": "Click the 'Header Tab' link with 'Releases & Results' name on the 'Page header'"
+    },
+    {
+      "from": "Reports",
+      "to": "Releases & Results",
+      "via": "Click the 'Header Tab' link with 'Releases & Results' name on the 'Page header'"
+    },
+    {
+      "from": "Settings",
+      "to": "Releases & Results",
+      "via": "Click the 'Header Tab' link with 'Releases & Results' name on the 'Page header'"
+    },
+    {
+      "from": "Project Details",
+      "to": "Test storage",
+      "via": "Click the 'Header Tab' link with 'Test storage' name on the 'Page header'"
+    },
+    {
+      "from": "Releases & Results",
+      "to": "Test storage",
+      "via": "Click the 'Header Tab' link with 'Test storage' name on the 'Page header'"
+    },
+    {
+      "from": "Test storage",
+      "to": "Test storage",
+      "via": "Click the 'Header Tab' link with 'Test storage' name on the 'Page header'"
+    },
+    {
+      "from": "Reports",
+      "to": "Test storage",
+      "via": "Click the 'Header Tab' link with 'Test storage' name on the 'Page header'"
+    },
+    {
+      "from": "Settings",
+      "to": "Test storage",
+      "via": "Click the 'Header Tab' link with 'Test storage' name on the 'Page header'"
+    },
+    {
+      "from": "Project Details",
+      "to": "Reports",
+      "via": "Click the 'Header Tab' link with 'Reports' name on the 'Page header'"
+    },
+    {
+      "from": "Releases & Results",
+      "to": "Reports",
+      "via": "Click the 'Header Tab' link with 'Reports' name on the 'Page header'"
+    },
+    {
+      "from": "Test storage",
+      "to": "Reports",
+      "via": "Click the 'Header Tab' link with 'Reports' name on the 'Page header'"
+    },
+    {
+      "from": "Reports",
+      "to": "Reports",
+      "via": "Click the 'Header Tab' link with 'Reports' name on the 'Page header'"
+    },
+    {
+      "from": "Settings",
+      "to": "Reports",
+      "via": "Click the 'Header Tab' link with 'Reports' name on the 'Page header'"
+    },
+    {
+      "from": "Project Details",
+      "to": "Settings",
+      "via": "Click the 'Header Tab' link with 'Settings' name on the 'Page header'"
+    },
+    {
+      "from": "Releases & Results",
+      "to": "Settings",
+      "via": "Click the 'Header Tab' link with 'Settings' name on the 'Page header'"
+    },
+    {
+      "from": "Test storage",
+      "to": "Settings",
+      "via": "Click the 'Header Tab' link with 'Settings' name on the 'Page header'"
+    },
+    {
+      "from": "Reports",
+      "to": "Settings",
+      "via": "Click the 'Header Tab' link with 'Settings' name on the 'Page header'"
+    },
+    {
+      "from": "Settings",
+      "to": "Settings",
+      "via": "Click the 'Header Tab' link with 'Settings' name on the 'Page header'"
+    },
+    {
+      "from": "User Details",
+      "to": "Users List",
+      "via": "Click the 'Back' button on the 'User Details header'"
+    },
+    {
+      "from": "User Analytics",
+      "to": "Users List",
+      "via": "Click the 'Back' button on the 'User Analytics header'"
+    },
+    {
+      "from": "Template Change Log",
+      "to": "Test Case Templates",
+      "via": "Click the 'Back' button on the 'Change Log header'"
+    },
+    {
+      "from": "Edit Template",
+      "to": "Test Case Templates",
+      "via": "Click the 'Cancel' button on the 'Edit Template header'"
+    },
+    {
+      "from": "Copy Template",
+      "to": "Test Case Templates",
+      "via": "Click the 'Cancel' button on the 'Copy Template header'"
+    },
+    {
+      "from": "Add Template",
+      "to": "Test Case Templates",
+      "via": "Click the 'Cancel' button on the 'Add Template header'"
+    }
+  ]
+}

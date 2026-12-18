@@ -1,0 +1,28 @@
+---
+description: Always use Context7 and Playwright MCP servers for docs and browser work
+alwaysApply: true
+---
+
+# MCP servers: Context7 and Playwright
+
+Always prefer these MCP servers when they are available.
+
+## Context7
+
+- Use Context7 MCP for up-to-date library/framework documentation (especially Playwright, TypeScript).
+- Before inventing or guessing APIs, locators, or config options, query Context7 for the relevant package docs.
+- Prefer Context7 over training knowledge when versions or APIs may have changed.
+
+## Playwright MCP
+
+- Use Playwright MCP only when the UI is **not** already in `ui-map.json` or `ui/` (unknown locator, unmapped control, or a state the map/skill notes cannot decide).
+- When writing or fixing page objects for **new** UI, inspect the live app, then update `ui/` and propose `ui-map.json` entries.
+- Do not snapshot mapped screens (login, header, Users List, Add User, and similar) to re-document them.
+
+## When both apply
+
+For UI automation tasks in this repo:
+
+1. Use Context7 for current Playwright / testing API guidance.
+2. Use Playwright MCP to interact with or inspect the target application.
+3. Then update page objects and Playwright tests to match what you verified.

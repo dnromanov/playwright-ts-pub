@@ -1,0 +1,174 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "NormalizedTestScenarioBundle",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "mcpServer",
+    "projectName",
+    "scopeName",
+    "folderPath",
+    "scenarios"
+  ],
+  "properties": {
+    "schemaVersion": { "const": "1.0.0" },
+    "mcpServer": { "type": "string", "minLength": 1 },
+    "projectName": { "type": "string", "minLength": 1 },
+    "scopeName": { "type": "string", "minLength": 1 },
+    "folderPath": { "type": "string", "minLength": 1 },
+    "scenarios": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/NormalizedTestScenario" }
+    }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "NormalizedTestScenario": {
+      "type": "object",
+      "required": [
+        "title",
+        "intent",
+        "source",
+        "preconditions",
+        "steps",
+        "ambiguities"
+      ],
+      "properties": {
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Renamed scenario title (keeps leading Tn_ when the MCP title had one). Not the raw MCP title — that is source.originalTitle."
+        },
+        "intent": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Plain text Summary. No markdown/HTML tables. Prefix with `[not_automatable] ` when the scenario has any not_automatable step."
+        },
+        "source": { "$ref": "#/$defs/Source" },
+        "preconditions": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/Precondition" }
+        },
+        "steps": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/Step" }
+        },
+        "ambiguities": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/Ambiguity" }
+        }
+      },
+      "additionalProperties": false
+    },
+    "Source": {
+      "type": "object",
+      "required": [
+        "projectId",
+        "scopeId",
+        "testCaseId",
+        "originalTitle",
+        "folderPath",
+        "folderName",
+        "type",
+        "priority",
+        "status",
+        "references"
+      ],
+      "properties": {
+        "projectId": {
+          "type": "integer",
+          "description": "TestTrack project id for this case."
+        },
+        "scopeId": {
+          "type": "integer",
+          "description": "TestTrack test scope id for this case."
+        },
+        "testCaseId": { "type": "integer" },
+        "originalTitle": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Unchanged MCP / TestTrack case title before Rename before normalize."
+        },
+        "folderPath": { "type": "string", "minLength": 1 },
+        "folderName": { "type": "string", "minLength": 1 },
+        "type": { "type": "string" },
+        "priority": {
+          "type": "string",
+          "description": "TestTrack Priority after normalize evaluation: Critical | High | Medium | Low (proposed in approval report; applied on approve)."
+        },
+        "status": { "type": "string" },
+        "references": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      },
+      "additionalProperties": false
+    },
+    "Precondition": {
+      "type": "object",
+      "required": ["text"],
+      "properties": {
+        "text": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Plain text. No markdown/HTML tables or | col | rows."
+        }
+      },
+      "additionalProperties": false
+    },
+    "Step": {
+      "type": "object",
+      "required": ["sourceOrder", "action", "expected"],
+      "properties": {
+        "sourceOrder": { "type": "integer", "minimum": 0 },
+        "action": { "$ref": "#/$defs/Action" },
+        "expected": { "$ref": "#/$defs/Expected" }
+      },
+      "additionalProperties": false
+    },
+    "Action": {
+      "type": "object",
+      "required": ["raw"],
+      "properties": {
+        "raw": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Plain text step. No markdown/HTML tables."
+        },
+        "template": { "type": "string" },
+        "slots": {
+          "type": "object",
+          "additionalProperties": { "type": "string" }
+        }
+      },
+      "additionalProperties": false
+    },
+    "Expected": {
+      "type": "object",
+      "required": ["outcome"],
+      "properties": {
+        "outcome": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Plain text expected result. No markdown/HTML tables."
+        }
+      },
+      "additionalProperties": false
+    },
+    "Ambiguity": {
+      "type": "object",
+      "required": ["severity", "code", "message"],
+      "properties": {
+        "severity": { "enum": ["low", "medium", "high"] },
+        "code": { "type": "string" },
+        "message": { "type": "string" },
+        "proposed": { "type": "object" },
+        "evidence": { "type": "string" }
+      },
+      "additionalProperties": false
+    }
+  }
+}

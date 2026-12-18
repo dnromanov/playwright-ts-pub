@@ -1,0 +1,24 @@
+{
+  "mcpServers": {
+    "context7": {
+      "command": "npx",
+      "args": ["-y", "@upstash/context7-mcp"]
+    },
+    "playwright": {
+      "command": "npx",
+      "args": ["-y", "@playwright/mcp@latest"]
+    },
+    "testtrack-auto": {
+      "url": "https://api.example.test/api/mcp",
+      "headers": {
+        "Authorization": "Bearer YOUR_TESTTRACK_AUTO_MCP_TOKEN"
+      }
+    },
+    "testtrack-stage": {
+      "url": "https://api.stage.example.test/api/mcp",
+      "headers": {
+        "Authorization": "Bearer YOUR_TESTTRACK_STAGE_MCP_TOKEN"
+      }
+    }
+  }
+}

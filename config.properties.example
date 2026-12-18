@@ -1,0 +1,31 @@
+# Copy to config.properties and fill secrets locally (config.properties is gitignored).
+# Override with environment variables (see TestConfig / README).
+# URLs and accounts below are placeholders — point at your own environment.
+
+browser=chrome
+base.url=https://app.example.test
+api.base.url=https://api.example.test
+auth.server.url=https://auth.example.test
+oauth.client.id=YOUR_OAUTH_CLIENT_ID
+oauth.redirect.uri=https://app.example.test
+oauth.scope=offline_access openid email profile roles test_track:api
+admin.name=Example Admin
+admin.email=admin@example.test
+admin.password=
+manager.name=Example Manager
+manager.email=manager@example.test
+manager.password=
+user.name=Example User
+user.email=user@example.test
+user.password=
+viewer.name=Example Viewer
+viewer.email=viewer@example.test
+viewer.password=
+api.page.size=100
+headless=false
+remote.url=
+timeout.ms=10000
+window.size=1920x1080
+thread.count=1
+env=local
+suite.name=default

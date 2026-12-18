@@ -1,0 +1,38 @@
+---
+description: Explain every Shell command in chat before the user is asked to approve it
+alwaysApply: true
+---
+
+# Explain Shell commands before permission
+
+Whenever a Shell tool call may prompt the user for approval, explain it in the **chat message** that accompanies the tool call—not only via the tool `description` field. The permission UI alone is not enough.
+
+## Requirements
+
+1. **Chat first**: In the same assistant turn as the Shell call, write 1–2 short sentences stating **what** the command does and **why** it is needed for the current task.
+2. **Every approval-gated call**: Do this for each Shell call that may need permission—including reads, checks, installs, tests, git, and one-liners. Do not skip because the command “looks obvious.”
+3. **Tool `description` still required**: Set the Shell `description` field to 5–10 plain-English words (effect, not flags). Never leave it empty, generic (`run command`), or a paste of the shell string.
+4. **Batching**: If several Shell calls run in one turn, either name each in the chat blurb or give one sentence that covers the batch and what you will learn or change.
+5. **No jargon wall**: Prefer everyday language; mention the exact command only when it helps the user decide.
+
+## Good vs bad
+
+```
+# ❌ BAD — no chat explanation; vague tool description
+(description: run command)
+(description: npm test)
+(silent turn with only a Shell tool call)
+
+# ✅ GOOD — chat + clear tool description
+Chat: Checking whether the updated Playwright specs still compile.
+description: Dry-run UI feature to verify steps
+
+Chat: Measuring where your selection landed in projects.api.steps.ts so we edit the right step text.
+description: Locate character at selection offset
+```
+
+## Do not
+
+- Rely only on the Shell `description` field for user-facing explanation
+- Gate chat explanations on “only if unclear”
+- Bundle unexplained commands into a turn that asks for permission

@@ -1,0 +1,28 @@
+---
+description: Prefer ui-map and page objects over live snapshots of already mapped UI
+alwaysApply: true
+---
+
+# Prefer existing project UI data
+
+Do **not** open the app or take Playwright MCP snapshots to re-describe screens, modules, or controls that already exist in this repo.
+
+## Use first (in order)
+
+1. `.cursor/skills/normalize-testtrack-scenario/ui-map.json` — names, patterns, `paramExamples`, dialogs, navigation
+2. Page objects, modules, controls under `ui/`
+3. `phrase-templates.md`, `examples.md`, and other skill notes for the same dialog/page
+
+Treat that as the source of truth for known UI (for example `'Add User' dialog`, `'Users List'` page, `'Page header'`).
+
+## When the project does not have it
+
+- Propose a Title Case name and a `ui-map.json` patch in chat (`ui_map_missing`).
+- Add or create the map/page-object/control only after the user asks to apply it.
+- Use Playwright MCP **only** for that unknown control or state — not for a full re-walk of mapped login, header, or Users List.
+
+## Do not
+
+- Snapshot Login, Projects, Users List, or `'Add User'` just to confirm mapped Type / Email / Name / TestTrack Role / Add / Cancel
+- Recapture locators that already live in `ui/`
+- Ask the user to re-describe UI that is already in `ui-map.json`

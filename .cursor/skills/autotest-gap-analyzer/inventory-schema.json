@@ -1,0 +1,178 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "AutotestGapInventory",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "sourceDedupedPath",
+    "generatedAt",
+    "runSlug",
+    "summary",
+    "items"
+  ],
+  "properties": {
+    "schemaVersion": { "const": "1.2.0" },
+    "sourceDedupedPath": { "type": "string", "minLength": 1 },
+    "generatedAt": { "type": "string", "minLength": 1 },
+    "runSlug": { "type": "string", "minLength": 1 },
+    "scenarioCount": { "type": "integer", "minimum": 0 },
+    "summary": {
+      "type": "object",
+      "required": ["ready", "partial", "missing", "outOfScope", "total"],
+      "properties": {
+        "ready": { "type": "integer", "minimum": 0 },
+        "partial": { "type": "integer", "minimum": 0 },
+        "missing": { "type": "integer", "minimum": 0 },
+        "outOfScope": { "type": "integer", "minimum": 0 },
+        "total": { "type": "integer", "minimum": 0 }
+      },
+      "additionalProperties": false
+    },
+    "items": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/InventoryItem" }
+    },
+    "cleanupOrder": {
+      "type": "array",
+      "description": "Suggested afterAll teardown order: children first, parents last (from OpenAPI relations).",
+      "items": { "$ref": "#/$defs/CleanupOrderEntry" }
+    },
+    "uiMapGaps": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/UiMapGap" }
+    }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "UsageRef": {
+      "type": "object",
+      "required": ["kind", "part", "phrase", "use"],
+      "properties": {
+        "kind": {
+          "enum": ["precondition", "step"],
+          "description": "Where in the normalized scenario this symbol is required. Cleanup refs still point at the create precondition/step."
+        },
+        "index": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "1-based index in scenario.preconditions[] when kind=precondition (matches numbered Preconditions 1., 2., …)."
+        },
+        "sourceOrder": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "step.sourceOrder when kind=step (same as Steps numbering in the case)."
+        },
+        "part": {
+          "enum": ["precondition", "action", "expected", "cleanup"],
+          "description": "Which phrase part drove the symbol, or cleanup for afterAll teardown."
+        },
+        "phrase": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Short phrase snippet from the scenario that requires this symbol."
+        },
+        "use": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Intended autotest call site for codegen — which method/field to invoke at this step (e.g. await usersListPage.open(), await TestScopeApi.deleteTestScope(id))."
+        }
+      },
+      "additionalProperties": false
+    },
+    "UsedBy": {
+      "type": "object",
+      "required": ["title", "testCaseId", "refs"],
+      "properties": {
+        "title": { "type": "string" },
+        "testCaseId": { "type": "integer" },
+        "refs": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/UsageRef" },
+          "description": "Every precondition/step/cleanup (and intended method) in this scenario that needs the inventory symbol."
+        }
+      },
+      "additionalProperties": false
+    },
+    "InventoryItem": {
+      "type": "object",
+      "required": ["kind", "symbol", "status", "usedBy"],
+      "properties": {
+        "kind": {
+          "enum": [
+            "page",
+            "module",
+            "control",
+            "uiMethod",
+            "api",
+            "apiMethod",
+            "entity",
+            "config",
+            "fixture"
+          ]
+        },
+        "symbol": { "type": "string", "minLength": 1 },
+        "status": {
+          "enum": ["ready", "partial", "missing", "out_of_scope"]
+        },
+        "purpose": {
+          "enum": ["runtime", "cleanup"],
+          "default": "runtime",
+          "description": "runtime = used during test steps/setup; cleanup = afterAll teardown API."
+        },
+        "proposedPath": { "type": "string" },
+        "proposedSignature": { "type": "string" },
+        "evidence": { "type": "string" },
+        "usedBy": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/UsedBy" }
+        },
+        "derivedFrom": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      },
+      "additionalProperties": false
+    },
+    "CleanupOrderEntry": {
+      "type": "object",
+      "required": ["entityKind", "symbol", "operation"],
+      "properties": {
+        "entityKind": {
+          "type": "string",
+          "description": "Logical entity (testCase, folder, testScope, testRun, user, project, …)."
+        },
+        "symbol": {
+          "type": "string",
+          "description": "Inventory apiMethod symbol, e.g. TestScopeApi.deleteTestScope."
+        },
+        "operation": {
+          "enum": ["delete", "deactivate", "archive", "unassign", "none"],
+          "description": "OpenAPI-backed cleanup operation; none when not cleanable."
+        },
+        "openapiPath": { "type": "string" },
+        "removeBefore": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "entityKind values that must be cleaned before this entry."
+        }
+      },
+      "additionalProperties": false
+    },
+    "UiMapGap": {
+      "type": "object",
+      "required": ["neededName", "mapKind", "proposedMapName", "proposedSymbol", "usedBy"],
+      "properties": {
+        "neededName": { "type": "string" },
+        "mapKind": { "enum": ["page", "module", "control"] },
+        "proposedMapName": { "type": "string" },
+        "proposedSymbol": { "type": "string" },
+        "usedBy": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/UsedBy" }
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}
